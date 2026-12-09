@@ -136,6 +136,18 @@ ol { padding-left: 24px; }
 .snav-b.next { background: #c05a05; color: #fff; }
 .ppanel.on { display: block; }
 .ppanel .pprice { font-size: 17px; font-weight: bold; color: var(--acc, #c77400); }
+.gtabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.gtab { display: inline-flex; align-items: center; gap: 7px; background: #eef1f5; color: #333; border: 2px solid transparent; border-radius: 999px; padding: 9px 16px; font-size: 14.5px; font-weight: bold; cursor: pointer; }
+.gtab img { width: 20px; height: 20px; }
+.gtab.on { background: #fff; border-color: var(--acc, #c77400); color: var(--acc, #c77400); }
+.gpanel { display: none; border: 1.5px solid #e3ddcf; border-radius: 12px; padding: 14px 16px; margin: 4px 0 14px; background: #fffdf7; }
+.gpanel.on { display: block; }
+.gpanel .ghead { font-size: 15px; margin: 20px 0 8px; padding: 7px 10px; background: #fdf3e3; border-left: 4px solid var(--acc, #c77400); border-radius: 0 6px 6px 0; }
+.gpanel .ghead:first-of-type { margin-top: 6px; }
+.ttype { display: inline-block; font-size: 11.5px; font-weight: bold; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 2px; }
+.ttype.local { background: #eef5e6; color: #3c6e2f; border: 1px solid #b9d2a8; }
+.ttype.online { background: #e8f0f8; color: #2f6690; border: 1px solid #b8cfe4; }
+.ttype.ask { background: #f7efdb; color: #8a6d3b; border: 1px solid #ddc98f; }
 
 .price { font-weight: bold; color: var(--acc, #c77400); white-space: nowrap; }
 .stairs { display: flex; align-items: flex-end; gap: 6px; margin: 14px 0 6px; }
@@ -197,7 +209,7 @@ body{padding-top:46px}
 @media print{
   body{padding-top:0}
   #topbar,#toTop,.tocbtn,#tocPanel,#tocBack,.roadnav{display:none !important}
-  .spanel,.ppanel{display:block !important}
+  .spanel,.ppanel,.gpanel{display:block !important}
   table,.point,.tpl,.card,.phone{break-inside:avoid}
   h3{break-after:avoid}
 }
@@ -274,6 +286,7 @@ body{padding-top:46px}
 </div><div class="rng" style="--gc:#863d03;--gbg:#e7c8ab"><h4>卒業：上級編</h4>
 <a href="#/next">上級編への入口</a>
 <a href="#/next-sns">ルートA：SNS運用代行</a>
+<a href="#/next-sns-types">ルートA実践編：業種タイプ別の戦い方</a>
 <a href="#/next-direct">ルートB：直接の提案</a>
 <a href="#/next-product">ルートC：自分の商品を持つ</a>
 </aside></div>
@@ -321,6 +334,7 @@ body{padding-top:46px}
 <h3 style="margin:6px 2px 0;">更新履歴</h3>
 <ul class="small" style="margin:6px 2px 0;line-height:1.9">
 <li>2026-12-09 マニュアルの公開場所をGitHubに移行しました</li>
+<li>2026-12-09 ルートA実践編「業種タイプ別の戦い方」（媒体×業種）を追加しました</li>
 </ul>
 </div>
 
@@ -3135,6 +3149,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <section>
 <h2>📈 ルートA：SNS運用代行（月額で受ける）</h2>
 <p>上級編の本命です。単発の投稿作成を「月単位のパック」に変えるだけで、仕事の形が安定します。入口は月1〜3万円のライトプランから。まずはここが主戦場です。その先の金額帯は、このページの最後に「参考（応用編）」として置いておきます。</p>
+<a class="nextbtn" style="margin:16px 0 8px" href="#/next-sns-types">🎯 実践編：業種タイプ別の戦い方（媒体×業種）はこちら →</a>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="next-sns-s1">STEP1 実績まとめを作る</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s2">STEP2 プラン表を作る</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s3">STEP3 継続クライアントに案内する</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s4">STEP4 月次報告で回す</a></div>
 
@@ -3341,6 +3356,411 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <div class="case"><b class="title">Q：値段はどう決めればいいですか</b><span class="vs">相場の表の中で、今の自分の実績に一番近いプランから始めます。値上げは「次の新規の相手から」が原則で、今の相手への値上げ相談は、継続が3か月続いてからにします。</span></div>
 <div class="case"><b class="title">Q：案内して断られたらどうしますか</b><span class="vs">単発の関係はそのまま続けます。月額の案内は「形の案内」なので、断られても関係は壊れません。タイミングを変えて、実績が増えた頃にもう一度だけ案内して大丈夫です。</span></div>
 <p>関連ページ：<a class="golink" href="#/sns">→ SNS運用のページ</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a><a class="golink" href="#/next">→ 上級編への入口</a></p>
+</section>
+<div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
+<a class="nextbtn " href="#/next-sns-types">次へ：ルートA実践編 業種タイプ別の戦い方 →</a>
+
+</div>
+
+<!-- ============ 上級編A実践：業種タイプ別 ============ -->
+<div class="view" id="view-next-sns-types" style="--acc:#c77400">
+<a class="back" href="#/next-sns">← ルートA：SNS運用代行にもどる</a>
+<section>
+<h2>🎯 ルートA実践編：業種タイプ別の戦い方</h2>
+<p>ルートAのプランと金額が分かったら、次は「どの業種を、どの媒体で、どう攻めるか」です。実はここが一番差がつくところで、<b>同じ運用代行でも、業種が違えば戦い方はまるで別物</b>になります。このページは、媒体のボタンを押すと、その媒体で勝負できる業種ごとの「アカウント設計・発信の柱・導線・アプローチ文例」まで全部出る実践編です。</p>
+<p class="small">※金額とプランの階段は、このページではなくルートAのページが正です。ここでは金額は出しません。「業種ごとの戦い方」だけに絞ったページです。</p>
+
+<h3>まず大前提：業種は2つのタイプに分かれる</h3>
+<p>SNSで仕事を取る相手は、大きく2タイプです。ここを間違えると、投稿の内容も導線も全部ズレます。</p>
+<table>
+<tr><th></th><th>来店型（地域ビジネス）</th><th>オンライン完結型</th></tr>
+<tr><td><b>ゴール</b></td><td>来店・予約・来場</td><td>問い合わせ・購入・相談の申し込み</td></tr>
+<tr><td><b>集める人</b></td><td>実際に来れる範囲の人（商圏内）</td><td>全国の、悩みが一致する人</td></tr>
+<tr><td><b>効く投稿</b></td><td>ビフォーアフター、店内・人の雰囲気、空き枠の案内</td><td>悩みの言語化、ノウハウ、実績と声</td></tr>
+<tr><td><b>導線の終点</b></td><td>予約リンク・電話・LINE予約</td><td>DM・LINE登録・申込フォーム</td></tr>
+<tr><td><b>代表業種</b></td><td>エステ・美容サロン／整体・治療院／飲食店／ジム</td><td>物販・EC／コンサル・コーチング／オンライン講座／士業・BtoB</td></tr>
+</table>
+<div class="point"><b>タイプの見分け方</b><br>「お客さんが最後にお金を払う場所」で分けます。お店に来て払うなら来店型、画面の中で完結するならオンライン型です。リフォーム・住宅系のように「相談してから現場」という業種は、ゴールが問い合わせなのでオンライン型寄り（このページではと表記）で設計します。<br>両方ある相手（例：整体院が物販もしている）は、来店を主軸にして、物販は柱の1本に混ぜる形が正解です。</div>
+<div class="point"><b>来店型の鉄則は「実際に来れる人を作ること」</b><br>来店型で一番もったいないのは、遠くの人にばかり届く投稿です。地域名を投稿に入れる、空き枠を出す、予約までの手数を減らす。この3つが来店型の設計の中心です。逆にオンライン型は、地域名は不要で「悩みの言葉」で全国からピンポイントに集めます。</div>
+
+<h3>媒体を選ぶ（業種別の詳細が出ます）</h3>
+<p>媒体のボタンを押すと、その媒体の業種別の戦い方が出ます。まず自分の得意な媒体を1つ選んで、その中の業種を最後まで読んでください。</p>
+<div class="gtabs">
+<button class="gtab on" data-g="gp-insta"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAACQ1BMVEVHcEz1gBv7nw14GfvHE8LoDKp3GPzEFcO9FsHtCavRDcf9N1/2giH7YiX7gxX8bhPznyn+ugf////9/////P///f/9AWD/+f/+BHD///r+Arz9AWf9A7H9Anv9AYb+IX3//vn4//3cANnQAdv9AZP+GYR3Gfv+NUj9JnT+xAH+KmrFAt//8/7uAcb+L2H+SzOGF/39Uy/9Wyv9E2H+AZ/iAM39L1X+Q0C4BOP9lwiTGf39twL+bCr9ngb+xwHqANTrA7j+axL3Aaf9O1j9AcT+pgP+vgD+IVf+PEf9F5H+ugH8dyf8hAf9kgb9RCj9fQv+cQ39sgH0ALX+igypBOP+rQH/7f6hGP79OzT+dw5vFfv9WQj3Grn+LEv+Thb+Yh//ygH7Hqb9gRilDvD7ZC+WBeb+EaetGPz+wQDhGun/2f6DCfDsG937C8P/zAH//+/7IJDTGvKVD/f9ZAL4m+T0AZr/4/v8TEH9EbP++vZ4EPv9D5LzG8v/2O32Cs76ImvoEdL7FHHqBqb/5uD6kB74e+H5hSXGGvj7wJX3fL/2HljxWD3+zPn/++jdTs7qEpHuB3/qFcTscEDtR0q6Gfj4sOzqL2z6jb7oKKT4jQT/+dLvXcX9vfj0kZruS5L51IbtNlL8wMr+1b7pPYf6qL71xlPwcG/sZJ3rW2f/8sfOJsTqGGP5pZjmJojteZrcE9j/9On/6K3zt1y5P9fxnh/siOrkRWjZOsful3HtPrqsI9v0uzPNat/wp1Xwg2PyqiZHcEzOzm51AAAAwXRSTlMAO6qUZJbJOx7J9b8glGfP5d3///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AXBLnWgAAEktJREFUeNp9molDE2e3xtNaq7XafjeZYQggTCwIpSOoLIrilU1ZBEHQKFcFFSst1UI1BCKbhkVkkX0TUbYLqCBUFCv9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" alt="Instagram">Instagram</button>
+<button class="gtab" data-g="gp-threads"><img src="data:image/png;base64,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" alt="Threads">Threads</button>
+<button class="gtab" data-g="gp-x"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAY1BMVEUAAAD///+bm5uRkZH6+vr09PSfn5/s7Ozj4+NgYGDNzc2wsLB5eXnY2Nh8fHzb29tISEgoKCgjIyNNTU1xcXFbW1umpqY0NDTFxcW/v79ra2sUFBQ9PT2IiIhTU1NmZmYcHBxImQpCAAACGklEQVR42u1YWZuCMAyknAoreKEisv7/f7lqOYYeHG32yc5TPwmJTaaTFM9zcHBwcHBw+FrEvogl1vHyAA0T0eiN951NsmILiRQh0plGncVhTY6OUgCWqi033fPTuirc5Qhqw5nHE+Cv5T8v8H8ZKoyCzn3mGQYo3suar3f6faZGXIWtZ8o0zDNgGrvPy0fwpQtwMDxvwG5VkkwJJJUwf68vfF32DzNz/gxIwUMheGMWBBKz7CnKYEegHjl3EgCrtuOTbqurFXezH1jFahQg6wCt7PFTHH7WGyzAyTpA6yuGddkTKKBoPhnwMx3LX+aRYAPJDhfo63qU4C5gtgKkL8N9fL6MBUirelz2IkL+SH29goEg80gRQBlutBUeleGq7w22uIKy5aDidEDZq3A/ZKggMwn1QZC65uw8aYIbyF67ncc/7KCVPfoklYLGnQkFG2gKh5hYUUc6fRZVnEzuXlkfhrE7YZKqzn/+kAdWAlmNO/+XfqqHMoR0BCqGhvAh6Jb/7FMRKJFkrx1Yf4kIVI9kDwYCuyT1F87H+EifxHuQLYEa8QqKsleSEEi8msWqqd6szTB2U017wsBqTyBRWblX32IPIoHEo4GyV5MQqIcPsmecpGpyyIXcNThbWhJIanDFC6lRb9AQaOKbEjMjkN4kkiKcTQi0rI2uHuknCKT4VsFWf1XzA47nzNAt4ei+qDo4ODg4OHwt/gAI1xARe7dXGQAAAABJRU5ErkJggg==" alt="X">X</button>
+<button class="gtab" data-g="gp-tiktok"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADZklEQVR42u2Xa2hbZRjHf+eWpG3apk2zZGg7m3mJaevohqAywQtss7ZTcIUV5wXFijj8oAgqiF+GIgzsBwXx8sHLBBkTHFXcHFuxWxXmNBuW+mHSVdq5pE0bp1ku5/L4oXG2qy1NuxqQPXDgvIfnPO/vPO/zPv/zKoADKJTIVEpsVwBKDqAv52WtspJA10NU+P0oIqS+7GXyVAynyDgOIEu5tFVBufPgEfkmnZGTeVP63/xAbnfXFhVj2UvgFqHF4+ImQ2dj+ybao63/fQ04UrhZE2LbS8/S7A+VrgjDD7Sx+923Wdu6Hgxj5Wtgy4HDkrRsudRio2Oy85NPJdJxv7hQFopz+QCcTE7EcS5CWCLyy0efy2PehnljLHobKm4PRn09ejCE5HJkYicQkVk+9rEYZwd/xt91LxUBPxoQdpXRoJctow+oKt7bNhLo3E5k/QZaVwdZfS7BqR1PsCcdn+36+598tms333/8Hju33Ee0qYny2OkFpW5BAEXXqX3wYW7sfopHrwvT7qsiaOiguxmobmDfhXFm5kBRVbK2zZ7j/Xx1fIAWj4+wy8tQ/vzSAKo2t9H09DO8cv1a7qr2zsi1PSf9FyEKX5vEpi+bpC+bXFor1uvqCO14hO7GhunJbQe7/wfMA9+SGhklMTWJo6ygFnha1rGuuYk2XxUA1hf9jL34Bm+NnORgdoIJMUnX+Zb9JzMvgLsxzM21NdToGuRMcvsO0TMSoyc98o8YISsnx6phcJXbNT2wLCZTKQ5lJy5x0kCdEcKyKJZpXgAzkcCx7elBeRla87U4jjMnSxV+P3phVudckqxlXh6A9OBPDMcL+1yBYHcnm7d2gMcDhgt3JErg8Se5ZVWASk2DvEnuxyHOmBeKF7N/bZOaJne/+rpMzmitiakpeXl/r9zx/oey6cgx2fXrWRnPmyIiYh+NyenoVoka3mJb+vxa4KlvkHcO980SGUdExm1H4qYlVuGZPRqXTOfz8povIurCwlO8GF19Q0R69/eKmNYcxRPHEfvEkGS2vyB7AxskpLmLFjRlMQeTUHUNz3Vso+ueDkKNa9BUFfltgtxAjLGvj7L3zCA9fwwTt3NFr/+iAP6u1qirilurg1xjlCM5k+HMeb7Lpxiy0jhL7AmLBrhyMPnfn4ykVAB/AaIQHtjf81FDAAAAAElFTkSuQmCC" alt="TikTok">TikTok</button>
+<button class="gtab" data-g="gp-youtube"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAMFBMVEVHcEz/ADP/ADP/ADP/ADP/ADP/ADP/ADP/ADP/////hpT/2uH/Smj/s8D/JEv/b4eB3bNwAAAACHRSTlMAQB+z1GXri3bBstgAAAG6SURBVHja7ZcxS8NAFMevVbFjWyg6xpvcE7SjkEM66hB0FCwhY4tDOqqt8b7CGaVrxS8gpdjVwQ/gILr2I3Q0scGqvHfec1LMf0rg/bi73Hsv/8dYrlx/U5xXEnnvqiVvnFtg7FrNC23bFcL3fZkpeRTCsTdDb7f6Obq4YjvbgcTVFHZ7vlChLo3ULWfAujTUabafwBSIZkusSmP13haomwMyPfgyIV62EqBDAc6SHTUoQM9iBUlSmS3QgBZbpAFbrEQDjv8nAOTqzURXEgBw3ceBE7YPAOpWk30dCFBDDDhHADVAgToMXN0jnQMDVDxAgAYCqBhpAyignmEgQAHVBy4w0gHqBQKkBoiBT6UFlBpRATWhAiMi8ETc0pB46Bi4CN09XIIXh6eGmhJzaQDnEpreU2I93BELCK84uKbHeBMA28zFBG8zIPCo6UtQ5xvrOh9gNB60diP/ZX2vA7oTIHsNspshOTjZteiOjC1RgJ2fuEpzY5z5Voozzvx6yTwvMvO9YRZ/WP4wP4SO0Owsarph+8ugwiveXnhkO+mIMp9QhHDTAcWrcHgGsvhsCpqrynnRyofDXL9Cr/fYYXcxoS6sAAAAAElFTkSuQmCC" alt="YouTube">YouTube</button>
+</div>
+
+<div class="gpanel on" id="gp-insta">
+<p><b>Instagramの性格：</b>写真とリールで「行ってみたい・やってみたい」を作る媒体。来店型の本命です。プロフィールに来た人を予約まで落とす「導線の設計」が勝負の半分を決めます。</p>
+
+<h4 class="ghead">エステ・美容サロン <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>店の商圏（目安は車で30分圏内）に住む・通う女性。毛穴・たるみ・痩身など、悩みがはっきりしていて「どこに行くか」を比較している人</li>
+<li><b>その人が動く瞬間：</b>ビフォーアフターを見て「私もこうなりたい」と思った時／空き枠の案内を見て「今週なら行ける」と思った時</li>
+<li><b>アカウント設計：</b>プロフィール1行目＝「○○市｜○○専門エステ」の形で地域名＋専門を置く。2行目＝誰の何を解決するか。3行目＝予約方法。固定投稿は「初めての方へ（メニューと料金・場所・予約方法）」。ハイライトは「メニュー料金」「ビフォーアフター」「お客様の声」「空き状況」「アクセス」の5つ</li>
+<li><b>発信の柱（3本）：</b>①変化を見せる（ビフォーアフター、施術の過程）②悩みを解決する知識（自宅ケア、やってはいけないこと）③店と人を見せる（スタッフ紹介、店内の様子、空き枠案内）。ネタ例：「頬のたるみ、原因は枕かもしれません」「施術直後より3日後に変わる理由」「今週の空き枠は金曜15時だけです」</li>
+<li><b>投稿の型：</b>ビフォーアフターは同じ角度・同じ照明で撮るのが条件。キャプションの1行目に「地域名＋悩みの言葉」。リールは施術の過程を15〜30秒で</li>
+<li><b>導線設計：</b>投稿 → プロフィール → ハイライト「空き状況」→ 予約リンク、またはDMで「予約」と送る形。投稿の末尾に「最後の1手（予約はこちら）」を毎回必ず書く</li>
+<li><b>アプローチの仕方：</b>自分の生活圏の店から始める。まず客として行く、または投稿への具体的なコメントを数回 → DMで「お店の写真で投稿を1つ作ってみました」と見せる（下の文例）。いきなりプラン表は送らない</li>
+<li><b>やってはいけない・詰まりどころ：</b>ビフォーアフター写真はお客様の許可が必須（無許可掲載は絶対NG）。「必ず痩せる」などの効果の断定表現は法律に触れるので書かない</li>
+</ul>
+<div class="tpl-head"><span>DM文例（エステ・美容サロン向け）</span><button class="copy-btn" data-t="nt-ig-esthe">コピー</button></div>
+<div class="tpl" id="nt-ig-esthe">はじめまして。○○（店名）さんの投稿を拝見しています。特に（具体的な投稿）のビフォーアフターの見せ方が素敵で、同じ地域に住んでいるのでずっと気になっていました。
+実はInstagramの投稿作成を仕事にしていて、○○さんの写真を使って投稿を1つ作ってみました。よければ見ていただけますか？
+あわせて、予約までの導線で気づいた点も1つあります。</div>
+
+<h4 class="ghead">飲食店・カフェ <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>商圏内の「今日・今週どこで食べるか」を探している人と、記念日・女子会の幹事役</li>
+<li><b>その人が動く瞬間：</b>料理の動画（湯気・音・とろける画）を見た時／「○○駅から徒歩3分」と場所がすぐ分かった時</li>
+<li><b>アカウント設計：</b>プロフィール1行目＝地域名＋ジャンル（例：「○○駅｜大人の隠れ家イタリアン」）。固定投稿＝「メニューと席の案内」。ハイライトは「メニュー」「ランチ」「席・個室」「アクセス」「予約」</li>
+<li><b>発信の柱（3本）：</b>①看板メニューの過程（仕込み、焼き上がり）②使い道の提案（デート、女子会、1人飲み）③店主・スタッフの人柄と空席案内。ネタ例：「金曜の夜、予約なしで入れるのはカウンター2席」「仕込みの朝、市場で選んだ魚の話」</li>
+<li><b>投稿の型：</b>リールは冒頭1秒に完成形の料理。キャプション1行目に地域名＋ジャンルを置く</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 予約リンク／電話ボタン。Googleマップのリンクもプロフィールに置く（「今から行く」人のため）</li>
+<li><b>アプローチの仕方：</b>客として食べに行く → 感想を自分のストーリーズに上げる → 店に伝わったところでDM。「料理の写真でリールの台本を1本作りました」が入り方（下の文例）</li>
+<li><b>やってはいけない・詰まりどころ：</b>投稿しても来店に繋がらない店は、原因の大半が「場所と予約方法が投稿から分からない」こと。写真の綺麗さより先に導線を直すのが仕事になる</li>
+</ul>
+<div class="tpl-head"><span>DM文例（飲食店向け・客として行った後）</span><button class="copy-btn" data-t="nt-ig-food">コピー</button></div>
+<div class="tpl" id="nt-ig-food">はじめまして。先日ランチで伺った○○です。○○（料理名）が本当に美味しくて、自分のストーリーズにも上げさせてもらいました。
+実は飲食店さんのInstagram投稿のお手伝いをしていて、○○さんの料理の写真でリールの台本を1本作ってみました。よければ見ていただけますか？
+予約までの導線で、1つだけ気づいた点もあります。</div>
+
+<h4 class="ghead">整体・治療院 <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>肩こり・腰痛など「今つらい」を抱えた地域の人。検索と口コミで院を決める</li>
+<li><b>その人が動く瞬間：</b>自分の症状に当てはまる投稿を見た時（例：「デスクワークで夕方に頭が痛くなる人へ」）</li>
+<li><b>アカウント設計：</b>プロフィール1行目＝地域名＋症状（例：「○○市｜腰痛・肩こり専門」）。固定投稿＝「初めての方へ（料金・施術の流れ・場所）」。ハイライトは「症状別」「お客様の声」「料金」「アクセス」</li>
+<li><b>発信の柱（3本）：</b>①症状別の原因と自宅ケア ②施術の様子と院内の安心感 ③お客様の変化（許可を得た声だけ）。ネタ例：「夕方に頭が痛くなる人の共通点」「座り方、ここを変えるだけで腰が楽になります」</li>
+<li><b>投稿の型：</b>症状名を1行目に置くカルーセル（表紙→原因→自宅ケア→来院案内）。「症状名＋地域名」で見つけてもらう設計</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 予約リンク／LINE。電話ボタンも必ず置く（この客層は電話予約が多い）</li>
+<li><b>アプローチの仕方：</b>自分や家族が通っている院が最優先（感想が本物になる）。なければ近所の院の投稿にコメントで数回接点 → DMで投稿サンプルを1つ見せる</li>
+<li><b>やってはいけない・詰まりどころ：</b>効果の断定（「治ります」）はNG。「楽になったという声が多いです」までが線引き。書ける範囲は院の方針と資格で変わるので、最初に院へ確認する</li>
+</ul>
+
+<h4 class="ghead">ジム・パーソナル <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>「痩せたい・変わりたい」が具体的になった人。体験レッスンを比較している人</li>
+<li><b>その人が動く瞬間：</b>会員の変化の写真を見た時／トレーナーの人柄が見えた時／体験の案内を見た時</li>
+<li><b>アカウント設計：</b>プロフィール1行目＝地域名＋対象（例：「○○｜女性専用パーソナル」）。固定投稿＝体験レッスンの案内。ハイライトは「会員の変化」「トレーナー紹介」「料金」「体験の流れ」</li>
+<li><b>発信の柱（3本）：</b>①変化の記録 ②自宅でできるトレーニング・食事の知識 ③トレーナーの人柄と体験案内。ネタ例：「週1回・3か月でここまで変わった理由」「コンビニで選ぶ高タンパクな昼ごはん」</li>
+<li><b>投稿の型：</b>変化の写真には期間と頻度を添える（数字は本人の実記録だけ）。リールはトレーナーの指導風景を15秒</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 体験予約リンク。全投稿の着地点を「まず体験」に統一する</li>
+<li><b>アプローチの仕方：</b>自分が通っている・通ったジムが最強の実績になる。なければ体験に行く → 感想を投稿 → 提案の流れ</li>
+<li><b>やってはいけない・詰まりどころ：</b>会員の写真は許可必須。体重などの数字は実記録以外を使わない（盛った数字は必ずバレて信頼を失う）</li>
+</ul>
+
+<h4 class="ghead">物販・EC <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>商品ジャンルに興味のある全国の人。「使い方・選び方」で迷っている人</li>
+<li><b>その人が動く瞬間：</b>使い方の動画を見て「私の生活でも使える」と思った時／比較の表で違いが分かった時</li>
+<li><b>アカウント設計：</b>プロフィール1行目＝商品ジャンル＋誰向けか。固定投稿＝「初めての方へ・人気商品まとめ」。ハイライトは「使い方」「お客様の声」「Q&amp;A」「購入方法」</li>
+<li><b>発信の柱（3本）：</b>①使い方・活用シーン ②選び方・比較（自社製品の押し売りではなく「基準」を示す）③作り手のこだわりとお客様の声。ネタ例：「○○の選び方、サイズで失敗する人の共通点」「朝の5分が変わる使い方」</li>
+<li><b>投稿の型：</b>リールで使用シーンを見せてプロフィールのショップリンクへ。比較はカルーセルの表が鉄板</li>
+<li><b>導線設計：</b>投稿 → プロフィール → ショップ（BASE・楽天など）。投稿ごとに「プロフィールのリンクから」を定型で入れる</li>
+<li><b>アプローチの仕方：</b>自分が買って使っている商品の店が最優先。購入 → 感想を投稿 → DMで提案、の順だと話が速い</li>
+<li><b>やってはいけない・詰まりどころ：</b>投稿が商品紹介だけになると広告に見えて止まる。使い方と知識を7割、商品の話は3割まで</li>
+</ul>
+<div class="tpl-head"><span>DM文例（物販・EC向け・購入者として）</span><button class="copy-btn" data-t="nt-ig-ec">コピー</button></div>
+<div class="tpl" id="nt-ig-ec">はじめまして。○○（商品名）を購入して使っている○○です。使い方が本当に良くて、自分の投稿でも紹介させてもらいました。
+実はInstagramの投稿作成を仕事にしていて、○○さんの商品で「使い方」の投稿を1つ作ってみました。よければ見ていただけますか？</div>
+</div>
+
+<div class="gpanel" id="gp-threads">
+<p><b>Threadsの性格：</b>テキスト中心で、相談と共感が集まる媒体。オーナー本人が自分の言葉で書いている業種と相性が良く、「手が回っていない」オーナーの代わりに書く仕事が生まれます。</p>
+
+<h4 class="ghead">コンサル・コーチング <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>悩みを言葉にできている個人事業主・会社員。「この人の考え方が好き」で相談先を選ぶ人</li>
+<li><b>その人が動く瞬間：</b>自分の悩みそのままの投稿を見た時／相談会・体験セッションの案内を見た時</li>
+<li><b>アカウント設計：</b>プロフィールは「誰の・何を・どう変える手伝いか」を1文で。固定投稿は実績自慢ではなく「考え方＋相談の入口（無料相談・体験の案内）」を置く</li>
+<li><b>発信の柱（3本）：</b>①悩みの言語化（あるある）②考え方・手順の公開 ③クライアントの変化（許可を得た範囲）と相談の案内。ネタ例：「『集客できない』の正体は、ほぼ○○です」「相談で一番多い質問に、そのまま答えます」</li>
+<li><b>投稿の型：</b>1行目に悩みの言葉を置く。短文で言い切る形と、続きをコメント欄に分ける形の2つを使い分ける</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 固定の相談案内 → LINE／申込フォーム。DMで相談を受ける形も多い</li>
+<li><b>アプローチの仕方：</b>相手の投稿へ具体的なコメント（感想＋自分の経験の補足）を数回 → DMで「テーマに沿った投稿案を1本作りました」と見せる（下の文例）</li>
+<li><b>やってはいけない・詰まりどころ：</b>投稿が「名言」だけになると相談に繋がらない。具体的な悩みと手順を書くことが仕事になる</li>
+</ul>
+<div class="tpl-head"><span>DM文例（コンサル・コーチング向け）</span><button class="copy-btn" data-t="nt-th-consul">コピー</button></div>
+<div class="tpl" id="nt-th-consul">はじめまして。○○さんの投稿、いつも拝見しています。特に（具体的な投稿）の一文が自分の状況そのままで、思わず保存しました。
+実はThreadsの投稿作成を仕事にしていて、○○さんのテーマで投稿案を1本作ってみました。よければ見ていただけますか？</div>
+
+<h4 class="ghead">オンライン講座・スクール <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>学びたいテーマが決まっている人。無料コンテンツで講座を比較している人</li>
+<li><b>その人が動く瞬間：</b>「知らなかった手順」を読んだ時／受講生の変化を見た時／募集・説明会の案内を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝講座のテーマ＋対象者。固定投稿＝無料で読める入門投稿か、説明会の案内</li>
+<li><b>発信の柱（3本）：</b>①入門の知識（無料で出す）②受講生の変化と声 ③募集・説明会の案内とQ&amp;A。ネタ例：「○○を始める前に知っておく3つのこと」「よくある質問：未経験でも大丈夫ですか？」</li>
+<li><b>投稿の型：</b>連投（スレッド形式）で手順を分解し、最後に案内を1行だけ。知識：案内は8：2まで</li>
+<li><b>導線設計：</b>投稿 → プロフィール → LINE登録（無料特典）→ 説明会／販売ページ</li>
+<li><b>アプローチの仕方：</b>自分が受講生だった講座は最優先（声が本物になる）。講師の投稿にコメントで接点 → DMで投稿案を1本</li>
+<li><b>やってはいけない・詰まりどころ：</b>売り込み投稿の連投は離脱の元。募集の時だけ投稿するアカウントは誰にも読まれない</li>
+</ul>
+
+<h4 class="ghead">エステ・美容サロン <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>商圏内の女性。「技術」より「この人に任せたい」で店を選ぶ層</li>
+<li><b>その人が動く瞬間：</b>オーナーの考え方・日常に共感した時／空き枠の案内を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋店名＋オーナーの一言。固定投稿＝自己紹介と店の案内（場所・予約方法）</li>
+<li><b>発信の柱（3本）：</b>①美容の知識と本音 ②お客様との出来事（許可の範囲で）③空き枠・キャンペーン案内。ネタ例：「高い化粧品より先にやること」「今日のお客様、3回目で肌が変わってきた話」</li>
+<li><b>投稿の型：</b>短文＋写真1枚（店内・手元）。空き枠は「今週の空きは金曜15時だけです」のように具体的に</li>
+<li><b>導線設計：</b>Threadsは入口。投稿 → プロフィール → Instagram／LINEで予約を受ける形が基本（Threadsだけで完結させようとしない）</li>
+<li><b>アプローチの仕方：</b>自分が通っている店から。オーナーの投稿にコメントを数回 → 「投稿のお手伝いができます」のDM（下の文例）</li>
+<li><b>やってはいけない・詰まりどころ：</b>予約の受け皿（Instagram・LINE）が整っていない店は、先に受け皿を整える提案から。Threadsだけ増やしても予約は増えない</li>
+</ul>
+<div class="tpl-head"><span>DM文例（美容サロン向け・通っている店）</span><button class="copy-btn" data-t="nt-th-salon">コピー</button></div>
+<div class="tpl" id="nt-th-salon">いつもお世話になっています、○○です。○○さんのThreads、いつも楽しく拝見しています。
+実は投稿作成を仕事にしていて、○○さんの投稿の雰囲気のまま、空き枠案内の文案を1本作ってみました。よければ見ていただけますか？
+お店の投稿のお手伝いもできるので、必要になったら声をかけてください。</div>
+
+<h4 class="ghead">整体・治療院 <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>症状で悩む地域の人。「先生の人柄」で院を選ぶ層</li>
+<li><b>その人が動く瞬間：</b>症状の原因の解説が自分に当てはまった時／先生の日常や考え方に安心した時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋院名＋得意な症状。固定投稿＝初めての人への案内（料金・場所・予約方法）</li>
+<li><b>発信の柱（3本）：</b>①症状の原因と自宅ケア ②先生の考え方・日常 ③空き枠とお客様の声（許可の範囲）。ネタ例：「朝起きて腰が重い人、寝る前のこれが原因かも」「今日の患者さんに伝えた座り方」</li>
+<li><b>投稿の型：</b>短文で1テーマだけ。専門用語は使わず「夕方の頭痛」のような生活の言葉で書く</li>
+<li><b>導線設計：</b>投稿 → プロフィール → Instagram／予約リンク／電話。Threadsは「人柄を知ってもらう場所」と割り切る</li>
+<li><b>アプローチの仕方：</b>通っている院 → 投稿へのコメントを数回 → DMで「先生の言葉で投稿案を1本作りました」</li>
+<li><b>やってはいけない・詰まりどころ：</b>効果の断定はNG（Instagramと同じ線引き）。院の言葉づかいを真似るのがコツで、勝手に専門用語を増やさない</li>
+</ul>
+</div>
+
+<div class="gpanel" id="gp-x">
+<p><b>Xの性格：</b>速報性と拡散が強い媒体。専門性のある発信がそのまま営業になります。経営者・担当者が日常的に見ているので、BtoBと相性が良いのが特徴です。</p>
+
+<h4 class="ghead">士業・BtoBサービス <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>経営者・経理や総務の担当者。「詳しい人」を探している人</li>
+<li><b>その人が動く瞬間：</b>制度変更・締切の速報を読んだ時／実務の注意点が自分の会社に当てはまった時</li>
+<li><b>アカウント設計：</b>プロフィール＝専門分野＋対象（例：「○○専門｜中小企業の経営者向け」）。固定ポスト＝相談の入口（問い合わせフォーム・LINE）と、代表的な解説ポスト</li>
+<li><b>発信の柱（3本）：</b>①制度・ルールの速報と解説 ②実務の失敗談と注意点 ③事例（守秘の範囲）と相談案内。ネタ例：「今月から変わる○○、対象はこの条件の会社です」「申請で一番多いミスはここです」</li>
+<li><b>投稿の型：</b>1行目に結論。数字と期限を必ず入れる。長くなる解説はスレッドに分ける</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 問い合わせ。DM開放していることを固定ポストに書く</li>
+<li><b>アプローチの仕方：</b>相手のポストへリプライで具体的な補足を数回 → DMで「このジャンルで伸びている投稿の型」を相手の商材に当てはめた案を2本見せる（下の文例）</li>
+<li><b>やってはいけない・詰まりどころ：</b>専門用語のまま書くと広がらない。「経営者が損する話」に翻訳して書くのが仕事になる</li>
+</ul>
+<div class="tpl-head"><span>DM文例（士業・BtoB向け）</span><button class="copy-btn" data-t="nt-x-b2b">コピー</button></div>
+<div class="tpl" id="nt-x-b2b">はじめまして。○○の発信を拝見しています。
+このジャンルで伸びている投稿の型（結論を1行目に置き、数字と期限を入れる形）を、御社の○○に当てはめて2本作ってみました。よければご覧ください。
+投稿作成のお手伝いを仕事にしています。</div>
+
+<h4 class="ghead">コンサル・コーチング <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>課題がはっきりしている経営者・個人事業主</li>
+<li><b>その人が動く瞬間：</b>数字と事例のある持論を読んで「この人に相談したい」と思った時</li>
+<li><b>アカウント設計：</b>プロフィール＝誰向けの何の専門家か。固定ポスト＝相談の入口と代表ポスト</li>
+<li><b>発信の柱（3本）：</b>①数字・事例のある持論 ②現場のあるある ③相談・セミナーの案内。ネタ例：「○○がうまくいかない会社は、例外なくここが同じです」</li>
+<li><b>投稿の型：</b>結論 → 理由 → 具体例の3点セット。1ポスト1テーマ</li>
+<li><b>導線設計：</b>投稿 → プロフィール → LINE／相談フォーム</li>
+<li><b>アプローチの仕方：</b>リプライで具体的な価値提供を数回 → DMで投稿案2本。Threadsと役割を分け、Xは「専門性」担当にする提案もできる</li>
+<li><b>やってはいけない・詰まりどころ：</b>他人のポストへの反論・論争で目立つやり方は、相談業では逆効果。実績の数字は実記録だけ</li>
+</ul>
+
+<h4 class="ghead">オンライン講座・スクール <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>テーマで検索している学習者。情報収集中の人</li>
+<li><b>その人が動く瞬間：</b>ノウハウの切り出しが役に立った時／受講生の声を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝講座テーマ＋対象者＋LINE特典の案内。固定ポスト＝特典と説明会の入口</li>
+<li><b>発信の柱（3本）：</b>①ノウハウの切り出し ②受講生の変化と声 ③募集・説明会の案内。ネタ例：「○○の勉強、最初にやるのは教材選びではありません」</li>
+<li><b>投稿の型：</b>検索される言葉（テーマ名・悩みの言葉）をポストに入れる。長文ノウハウはスレッド</li>
+<li><b>導線設計：</b>投稿 → プロフィール → LINE登録（特典）→ 説明会</li>
+<li><b>アプローチの仕方：</b>講師のポストへリプライで感想＋補足を数回 → DMで投稿案を2本見せる</li>
+<li><b>やってはいけない・詰まりどころ：</b>募集ポストだけのアカウントは誰にも読まれない。日常のノウハウ発信が土台</li>
+</ul>
+
+<h4 class="ghead">飲食店 <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>近隣の「今日行く店」を探す人、出張・旅行で来た人</li>
+<li><b>その人が動く瞬間：</b>本日の空席・限定メニューの速報を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋ジャンル＋営業時間。固定ポスト＝アクセスと予約方法</li>
+<li><b>発信の柱（3本）：</b>①本日の案内（空席・限定・仕入れ）②メニューの裏側 ③常連とのやり取り・店主の人柄。ネタ例：「本日カウンター2席空いてます」「雨の日限定で○○出します」</li>
+<li><b>投稿の型：</b>短文＋写真。即時性が命なので、店主が忙しくても出せる「下書きの溜め置き」が効く</li>
+<li><b>導線設計：</b>投稿 → プロフィール → 電話／予約リンク／Googleマップ</li>
+<li><b>アプローチの仕方：</b>常連の店から。店主がXをやっている店には「投稿の代行」より「下書き作り＋速報の型」の提案が入りやすい</li>
+<li><b>やってはいけない・詰まりどころ：</b>営業時間・定休日など基本情報の更新漏れが一番信頼を落とす。まずプロフィールを整えることから</li>
+</ul>
+<div class="tpl-head"><span>DM文例（飲食店向け・X）</span><button class="copy-btn" data-t="nt-x-food">コピー</button></div>
+<div class="tpl" id="nt-x-food">はじめまして。○○（店名）さんのポストを拝見して、近所なので先日伺いました。○○がとても美味しかったです。
+実はXの投稿作成を仕事にしていて、「本日の空席案内」のような速報ポストの下書きを、○○さんの文体で3本作ってみました。よければ見ていただけますか？</div>
+</div>
+
+<div class="gpanel" id="gp-tiktok">
+<p><b>TikTokの性格：</b>縦動画で新規客を発見する媒体。冒頭の数秒と「保存される情報量」が勝負。撮影は相手、台本と投稿設計だけ受ける入口があるのが強みです。</p>
+
+<h4 class="ghead">飲食店 <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>「今週末行く店」を探す人。地域の若い層が中心だが、話題になると遠方からも来る</li>
+<li><b>その人が動く瞬間：</b>調理の音・湯気・伸びるチーズなどの「画と音」を見た時／価格と場所がすぐ分かった時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋ジャンル＋看板メニュー。固定動画＝看板メニューの完成形</li>
+<li><b>発信の柱（3本）：</b>①看板メニューの調理過程 ②価格と量の正直な紹介 ③店主の人柄・店の裏側。ネタ例：「この価格でこの量になる理由」「仕込みの朝、市場で選ぶところから見せます」</li>
+<li><b>投稿の型：</b>冒頭1秒に完成形 → 過程 → 価格と店名で締める。30秒以内が基本</li>
+<li><b>導線設計：</b>動画 → プロフィール → Instagram／予約リンク／マップ。コメント欄にも場所を書いておく</li>
+<li><b>アプローチの仕方：</b>客として行き、撮影の許可をもらって1本作る → 見せる → 台本の提案（下の文例）。撮影は相手、台本と投稿管理だけ受ける形が入口</li>
+<li><b>やってはいけない・詰まりどころ：</b>バズ＝来店ではありません。地域名と価格を入れない動画は、遠くの人に届いて終わります。再生数の約束は絶対にしない</li>
+</ul>
+<div class="tpl-head"><span>DM文例（飲食店向け・TikTok）</span><button class="copy-btn" data-t="nt-tt-food">コピー</button></div>
+<div class="tpl" id="nt-tt-food">はじめまして。先日○○を食べに伺った○○です。あまりに美味しかったので、調理の様子をイメージした動画の台本を1本作ってみました（冒頭1秒に完成形を置く形です）。
+よければ見ていただけますか？ 撮影はお店側で、台本と投稿の設計だけお手伝いする形もできます。</div>
+
+<h4 class="ghead">エステ・美容サロン <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>商圏内の女性と、美容への関心が高い層</li>
+<li><b>その人が動く瞬間：</b>施術の過程（手技・音）と変化の映像を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋店名＋得意な施術。固定動画＝一番人気の施術の過程</li>
+<li><b>発信の柱（3本）：</b>①施術過程の動画（音まで含めて心地よく）②悩み別ケアの知識 ③店内の雰囲気と空き案内。ネタ例：「施術の音だけ聞いてください」「その毛穴ケア、順番が逆です」</li>
+<li><b>投稿の型：</b>冒頭に変化の結果 → 過程 → 店名と地域名で締める</li>
+<li><b>導線設計：</b>動画 → プロフィール → Instagram／予約リンク（予約の受け皿はInstagram側が基本）</li>
+<li><b>アプローチの仕方：</b>自分が通う店から。施術を受けた感想の動画を自分で作る → 店に見せる → 台本の提案</li>
+<li><b>やってはいけない・詰まりどころ：</b>効果の断定表現はNG（Instagramと同じ線引き）。お客様が映る動画は許可が必須</li>
+</ul>
+
+<h4 class="ghead">ジム・パーソナル <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>トレーニング初心者。「このトレーナーとなら続くかも」で決める人</li>
+<li><b>その人が動く瞬間：</b>自分のフォームの間違いに気づいた時／会員の変化を見た時</li>
+<li><b>アカウント設計：</b>プロフィール＝地域名＋対象＋体験の案内。固定動画＝トレーナーの指導風景</li>
+<li><b>発信の柱（3本）：</b>①フォームの直し方（間違い→正解）②会員の変化の記録 ③トレーナーの人柄。ネタ例：「そのフォーム、腰を痛める原因です」「初心者が最初にやる種目はこれ」</li>
+<li><b>投稿の型：</b>冒頭は指摘から入る（「その座り方、腰痛の原因です」）。正解の動きをすぐ見せる</li>
+<li><b>導線設計：</b>動画 → プロフィール → 体験予約リンク</li>
+<li><b>アプローチの仕方：</b>通っているジムのトレーナーから。台本サンプルを1本渡して反応を見る</li>
+<li><b>やってはいけない・詰まりどころ：</b>他人のフォーム動画を勝手に使って批評するのはNG。会員の変化の数字は実記録だけ</li>
+</ul>
+
+<h4 class="ghead">リフォーム・住宅系 <span class="ttype ask">問い合わせ型</span></h4>
+<ul>
+<li><b>狙う客層：</b>家の悩み（水回りの古さ、外壁、壁紙の剥がれなど）を持つ持ち家層。地域密着で探す</li>
+<li><b>その人が動く瞬間：</b>施工のビフォーアフターを見た時／費用の考え方が分かって「ここなら相談できそう」と思った時</li>
+<li><b>アカウント設計：</b>プロフィール＝対応エリア＋得意な工事。固定動画＝施工事例のまとめ</li>
+<li><b>発信の柱（3本）：</b>①施工過程とビフォーアフター ②費用の考え方と失敗しない選び方 ③現場の職人の人柄。ネタ例：「この壁紙の剥がれ、放置するとどうなるか」「見積もりで見るべきは、金額よりここです」</li>
+<li><b>投稿の型：</b>冒頭に完成形 → 工事の過程 → 対応エリアで締める</li>
+<li><b>導線設計：</b>動画 → プロフィール → 電話／LINE相談。「対応エリア」を毎回の動画に入れる（遠方の視聴で終わらせない）</li>
+<li><b>アプローチの仕方：</b>この業種の本命はSNSのDMではなく、このページ後半の「リアルで会って、メールで提案する」型。SNSは実績の置き場・会う前の信頼作りとして使う</li>
+<li><b>やってはいけない・詰まりどころ：</b>お客様宅の撮影は許可が必須。住所・表札・車のナンバーが映らないよう細心の注意を払う</li>
+</ul>
+</div>
+
+<div class="gpanel" id="gp-youtube">
+<p><b>YouTubeの性格：</b>長尺で「信頼を貯める」媒体。検索から長く見られ続けるので、1本の価値が高い。台本の単価がそのまま月額のベースになります。</p>
+
+<h4 class="ghead">士業・BtoBサービス <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>困りごとで検索している経営者・担当者</li>
+<li><b>その人が動く瞬間：</b>自分の状況に合う解説動画が検索で出てきた時</li>
+<li><b>アカウント設計：</b>チャンネルの説明＝専門＋対象＋相談の入口。チャンネルトップの固定は「一番相談に繋がる動画」を置く</li>
+<li><b>発信の柱（3本）：</b>①制度・手続きの解説 ②失敗事例と回避法 ③よくある質問への回答。タイトル例：「○○の申請、対象なのに知らない会社が多い理由」「締切は○月○日、準備はこの3つです」</li>
+<li><b>投稿の型：</b>タイトルは「対象者＋悩み＋結論の匂わせ」。冒頭30秒で「この動画で分かること」を先に言う</li>
+<li><b>導線設計：</b>概要欄の1行目に相談リンク。固定コメントにも同じリンクを置く</li>
+<li><b>アプローチの仕方：</b>相手の人気動画を分析 → 「次に撮るべきテーマ3本＋台本サンプル1本」で提案（下の文例）。再生数や登録者数の約束はしない</li>
+<li><b>やってはいけない・詰まりどころ：</b>テーマは再生数ではなく「相談に繋がるか」で選ぶ。広く浅いテーマは数字が伸びても仕事になりません</li>
+</ul>
+<div class="tpl-head"><span>連絡文例（士業・BtoB向け／DM・メール）</span><button class="copy-btn" data-t="nt-yt-b2b">コピー</button></div>
+<div class="tpl" id="nt-yt-b2b">はじめまして。チャンネルの○○の動画を拝見しました。
+同ジャンルで伸びている動画の型から、次に撮るべきテーマを3本と、うち1本の台本サンプルを作りました。再生数のお約束はできませんが、相談に繋がりやすいテーマから並べています。
+よければご覧ください。</div>
+
+<h4 class="ghead">リフォーム・住宅系 <span class="ttype ask">問い合わせ型</span></h4>
+<ul>
+<li><b>狙う客層：</b>施工を検討中の持ち家層。じっくり比較してから相談する人</li>
+<li><b>その人が動く瞬間：</b>費用の内訳が正直に分かる動画を見た時／施工の過程を見て「丁寧そうだ」と思った時</li>
+<li><b>アカウント設計：</b>チャンネル説明＝対応エリア＋得意工事＋相談方法。固定は代表的な施工事例の動画</li>
+<li><b>発信の柱（3本）：</b>①施工事例の密着 ②費用の内訳の正直な解説 ③業者選びの基準。タイトル例：「築20年の水回りリフォーム、費用の内訳を全部見せます」</li>
+<li><b>投稿の型：</b>Before → 工事の過程 → After → 費用と期間。サムネイルには金額か、変化が一目で分かる画</li>
+<li><b>導線設計：</b>概要欄 → 電話／LINE／見積もりフォーム。対応エリアはタイトルか概要欄に必ず入れる</li>
+<li><b>アプローチの仕方：</b>後半の「リアルで会って、メールで提案する」型が本命。YouTubeは会う前の信頼作りと、提案の時に見せる実績の置き場</li>
+<li><b>やってはいけない・詰まりどころ：</b>お客様宅の撮影許可と、個人情報の映り込みチェックは必須。許可のない現場映像は使わない</li>
+</ul>
+
+<h4 class="ghead">コンサル・コーチング <span class="ttype online">オンライン完結型</span></h4>
+<ul>
+<li><b>狙う客層：</b>テーマを深く学びたい経営者・個人事業主。動画で人柄と実力を見極める人</li>
+<li><b>その人が動く瞬間：</b>体系的な解説を聞いて「この人の話は深い」と感じた時</li>
+<li><b>アカウント設計：</b>チャンネル説明＝専門テーマ＋対象＋相談の入口。固定は入門として一番分かりやすい動画</li>
+<li><b>発信の柱（3本）：</b>①ノウハウの体系的な解説 ②クライアントとの対談（許可の範囲で）③セミナーの切り抜き。タイトル例：「○○が続かない本当の理由、仕組みから解説します」</li>
+<li><b>投稿の型：</b>1テーマを深く掘る。長尺の一部をショートに切り抜いて入口を増やす</li>
+<li><b>導線設計：</b>概要欄 → LINE登録 → 体験セッション／説明会</li>
+<li><b>アプローチの仕方：</b>人気動画の傾向分析＋「次のテーマ3本」を添えて提案。台本サンプルは相手の話し方の癖に合わせて書く</li>
+<li><b>やってはいけない・詰まりどころ：</b>台本が「誰でも書ける内容」だと価値が伝わらない。相手の実体験・事例を台本に入れるヒアリングが先</li>
+</ul>
+
+<h4 class="ghead">整体・治療院 <span class="ttype local">来店型</span></h4>
+<ul>
+<li><b>狙う客層：</b>症状で検索する地域の人（「腰痛 ストレッチ」のような検索で来る）</li>
+<li><b>その人が動く瞬間：</b>セルフケアを試して少し楽になった時（＝信頼が生まれた時）</li>
+<li><b>アカウント設計：</b>チャンネル説明＝地域名＋院名＋得意な症状＋予約方法。概要欄には住所・最寄り駅を必ず書く（地域の検索対策）</li>
+<li><b>発信の柱（3本）：</b>①症状別のセルフケア ②施術の考え方 ③院と先生の紹介。タイトル例：「夕方に腰が重くなる人のための、3分ケア」</li>
+<li><b>投稿の型：</b>タイトルに症状名＋対象。冒頭でやり方を先に見せる（結論を引っ張らない）</li>
+<li><b>導線設計：</b>概要欄 → 予約リンク。動画の最後に「地域名＋院名」を口頭でも言う</li>
+<li><b>アプローチの仕方：</b>通っている院から。セルフケア動画の台本を1本作って渡すのが入り方</li>
+<li><b>やってはいけない・詰まりどころ：</b>効果の断定はNG。「楽になったという声が多いです」までの線引きを、院と最初に共有しておく</li>
+</ul>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('view-next-sns-types');
+  if(!root) return;
+  root.querySelectorAll('.gtab').forEach(function(b){
+    b.addEventListener('click', function(){
+      root.querySelectorAll('.gtab').forEach(function(x){ x.classList.remove('on'); });
+      root.querySelectorAll('.gpanel').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var p = document.getElementById(b.getAttribute('data-g'));
+      if(p) p.classList.add('on');
+    });
+  });
+})();
+</script>
+
+<h3>実例フロー：リアルで会って、メールで提案する型</h3>
+<p>アプローチはSNSのDMだけではありません。地域の仕事、特に住宅・リフォーム系のような「信頼で決まる業種」では、<b>リアルで1度会うことが一番強い接点</b>になります。実際に成果を出している受講生の動きを、型にしたものがこれです。</p>
+<ol class="steps">
+<li><b>接点を作る：</b>紹介・地域の集まり・自分が客として利用する、でまず「知っている人」になる。この段階では絶対に売り込まない</li>
+<li><b>1度会って聞く：</b>ヒアリングだけに徹する。「今、集客で困っていることは何ですか」「どんなお客さんに来てほしいですか」。提案も金額も、ここでは出さない</li>
+<li><b>後日メールで提案する：</b>「私ができること」と「相手にとってのメリット」を分けて書く（下の文面）。金額はここで初めて出す。入口は小さく（1か月・投稿○本）する</li>
+<li><b>返事がなくても種まきを続ける：</b>月に1回、実績や季節のネタを短く送る。3か月後に「やっぱりお願いしたい」が来るのは、この世界では普通のことです</li>
+</ol>
+<div class="tpl-head"><span>メール文例（会った後の提案／リフォーム・住宅系の一般形）</span><button class="copy-btn" data-t="nt-mail-proposal">コピー</button></div>
+<div class="tpl" id="nt-mail-proposal">件名：先日のお礼と、SNS発信のお手伝いのご案内
+
+○○様
+
+先日はお時間をいただき、ありがとうございました。
+お話を伺って、○○（相手の強み・困りごと）がもっと伝われば、問い合わせは増やせる形だと感じました。
+
+私ができることは、次の2つです。
+1. 施工事例の写真を使った投稿の作成
+2. 月○本の投稿と、数字の月1回の報告
+
+○○様のメリットは、現場と接客に集中したままで、発信だけが毎週続く状態を作れることです。
+
+まずは1か月、投稿○本で○円から試せます。
+ご検討いただければ、サンプル投稿を1本作ってお送りします。</div>
+
+<h3>仕事の取り方は3つある（種まきの考え方）</h3>
+<table>
+<tr><th>取り方</th><th>中身</th><th>向いている相手</th></tr>
+<tr><td>DMで取る</td><td>投稿から「仕事を取れそうな人」を探して、ピンポイントで狙う。サンプルを1つ作って見せる形</td><td>オンライン完結型全般／SNSに力を入れている店</td></tr>
+<tr><td>リアルで取る</td><td>1度会って話を聞き、後日メールで「できること」と「メリット」を送る</td><td>リフォーム・住宅系／地域の店舗・会社</td></tr>
+<tr><td>種まき</td><td>今すぐではない相手に、接点を切らさず育てる。相手の投稿へのコメント、月1回の短い連絡</td><td>「そのうち頼みたい」と言った相手全員</td></tr>
+</table>
+<p>種まきでやることは地味です。相手をリストにして（名前・業種・最後に連絡した日）、月に1回だけ短く連絡する。相手の投稿に具体的なコメントをするのも、一番安い種まきです。<b>「すぐ取る動き」と「育てる動き」の両方を持っている人</b>が、仕事が切れません。</p>
+<div class="tpl-head"><span>連絡文例（種まきのフォロー）</span><button class="copy-btn" data-t="nt-seed-follow">コピー</button></div>
+<div class="tpl" id="nt-seed-follow">ご無沙汰しています、○○です。
+先月から○○（業種）のお店の投稿のお手伝いを始めました。○○さんの投稿も拝見していて、（具体的な感想）と思いました。
+また何かお役に立てることがあれば、声をかけてください。</div>
+
+<h3>自分に合った仕事の探し方（初心者はここから）</h3>
+<p>「どの業種を狙えばいいか分からない」という人は、人気の業種から選ぶのではなく、<b>自分の経験から逆算</b>してください。手順はこれだけです。</p>
+<ol class="steps">
+<li><b>経験を棚卸しする：</b>過去の仕事・バイト・趣味・よく行く店・お金を使ってきたことを、全部書き出す（目標30個）。この中から業種の候補が出ます</li>
+<li><b>「客として詳しい業種」を選ぶ：</b>自分が客なら何を見て決めるかが分かる業種は、投稿のネタも提案の言葉も本物になります。詳しさは、実績の代わりになる武器です</li>
+<li><b>生活圏で探す：</b>来店型は「自分が行ける範囲」の店が、提案の質で勝てます。オンライン型は全国でOKです</li>
+<li><b>媒体は1つに絞る：</b>得意な媒体 × 詳しい業種、この掛け算で最初の相手を決めます。あれこれ広げない</li>
+<li><b>最初の10件リストを作る：</b>探すのは「本人が頑張って投稿しているのに、文章か導線で損している」相手。フォロワー数では選ばないこと</li>
+</ol>
+<div class="point"><b>迷ったら「自分が客として通ったことのある店」から</b><br>感想が本物になる相手には、提案も本物になります。実績ゼロの段階で一番強いのは、肩書きではなく「実際に使った・通った」という事実です。</div>
+<p>関連ページ：<a class="golink" href="#/next-sns">→ ルートA：SNS運用代行（プランと金額）</a><a class="golink" href="#/next-direct">→ ルートB：直接の提案</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
 <a class="nextbtn " href="#/next-direct">次へ：ルートB 直接の提案 →</a>
@@ -3635,6 +4055,7 @@ navigator.clipboard.writeText(text).then(done).catch(fallback);
 <h4>卒業：上級編</h4>
 <a href="#/next">上級編への入口</a>
 <a href="#/next-sns">ルートA：SNS運用代行</a>
+<a href="#/next-sns-types">ルートA実践編：業種タイプ別の戦い方</a>
 <a href="#/next-direct">ルートB：直接の提案</a>
 <a href="#/next-product">ルートC：自分の商品を持つ</a>
 <button class="tocclose" id="tocClose">閉じる</button>
