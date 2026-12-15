@@ -221,6 +221,31 @@ body{padding-top:46px}
   table,.point,.tpl,.card,.phone{break-inside:avoid}
   h2,h3,h4{break-after:avoid}
 }
+
+.purpose{background:#fff7e8;border:2px solid #d97b16;border-radius:14px;padding:16px 18px;margin:14px 0}
+.purpose h2{margin:0 0 8px}
+.whereami{background:#eef4fb;border-left:5px solid #2f6690;border-radius:8px;padding:10px 14px;margin:12px 0;font-size:.95em;line-height:1.7}
+.whereami b{color:#1d4e6e}
+.today1{background:#eaf6ee;border:2px solid #2e7d6b;border-radius:12px;padding:12px 16px;margin:12px 0;line-height:1.7}
+.today1 b{color:#1e5c4f}
+.nextaction{background:#fdf3e3;border:2px dashed #c05a05;border-radius:12px;padding:12px 16px;margin:18px 0;line-height:1.8}
+.nextaction h3{margin:0 0 6px}
+.nextaction ul{margin:6px 0;padding-left:22px}
+
+/* 悩みから探す診断 */
+.nayami-diag{background:#fff;border:2px solid #c2497a;border-radius:14px;padding:16px 18px;margin:14px 0}
+.nayami-diag h3{margin:0 0 6px;color:#8f2f57}
+.nayami-diag .nd-lead{margin:0 0 12px;line-height:1.7}
+.nd-q{font-weight:bold;margin:10px 0 8px}
+.nd-choices{display:flex;flex-wrap:wrap;gap:8px}
+.nd-btn{appearance:none;border:2px solid #c2497a;background:#fdf2f6;color:#5c1f3a;border-radius:999px;padding:10px 16px;font-size:1em;line-height:1.4;cursor:pointer;text-align:left}
+.nd-btn:active,.nd-btn.nd-on{background:#c2497a;color:#fff}
+.nd-result{margin-top:14px;background:#fdf2f6;border:2px solid #c2497a;border-radius:12px;padding:14px 16px;line-height:1.7}
+.nd-result .nd-ans{font-weight:bold;color:#8f2f57;margin:0 0 4px}
+.nd-result .nd-why{margin:0 0 12px}
+.nd-go{display:inline-block;background:#c2497a;color:#fff;font-weight:bold;text-decoration:none;border-radius:10px;padding:12px 20px}
+.nd-reset{appearance:none;border:none;background:none;color:#8f2f57;text-decoration:underline;cursor:pointer;font-size:.95em;padding:8px 4px;margin-left:8px}
+@media(max-width:480px){.nd-btn{width:100%;border-radius:12px;padding:12px 14px}.nd-go{display:block;text-align:center}.nd-reset{display:block;margin:6px auto 0}}
 </style>
 </head>
 <body>
@@ -240,7 +265,20 @@ body{padding-top:46px}
 <!-- ============ トップ ============ -->
 <div class="view" id="view-home">
 <section>
-<h2>最初に：このマニュアルの考え方</h2>
+<div class="purpose"><h2>このマニュアルは、外部で最初の1件を取るためのものです</h2>
+<p>AI副業ラボの外で、クラウドソーシングなどから仕事を受ける。そのための基礎を、順番どおりに進めるだけで分かるようにしたマニュアルです。</p>
+<p>道は1本だけです。上から順に進めてください。飛ばし読みはしなくて大丈夫です。</p>
+<ul>
+<li>総合STEP0 先に読む：やってはいけないこと</li>
+<li>総合STEP1 土台作り：準備編 → プロフィール・自己PR → SNSアカウント設計</li>
+<li>総合STEP2 ジャンルを1つ選ぶ</li>
+<li>総合STEP3 ジャンル編をSTEP順に進める（サンプル → 出品・登録 → 応募）</li>
+<li>総合STEP4 受注 → 納品 → リピート</li>
+<li>卒業：上級編への入口</li>
+</ul>
+<p>DMで営業をかける方法は、この基礎編では扱いません。まずは応募と納品の量をこなすことが近道です。</p>
+<p>Threads・Xの運用を詳しく学びたい人は、別冊「Threads/X集客マニュアル」へ。このマニュアルでは、案件を取るために必要な分だけ触れます。</p>
+</div><div class="whereami">あなたは今：<b>トップ（全体地図）</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="nayami-diag" id="nayami-diag"><h3>悩みから探す</h3><p class="nd-lead">どこを読めばいいか迷ったら、今の状態と悩みを選んでください。あなたが読むページを案内します。</p><p class="nd-q">1. 今、どこで止まっていますか？</p><div class="nd-choices" id="nd-step1"><button type="button" class="nd-btn" data-nd-group="0">まだ始めていない・準備中</button><button type="button" class="nd-btn" data-nd-group="1">応募まわりで止まっている</button><button type="button" class="nd-btn" data-nd-group="2">受注・納品まわりで困っている</button><button type="button" class="nd-btn" data-nd-group="3">1件取れた・次に進みたい</button></div><div id="nd-step2" hidden><p class="nd-q">2. 悩みに近いのはどれですか？</p><div class="nd-choices" id="nd-choices2"></div></div><div class="nd-result" id="nd-result" hidden><p class="nd-ans" id="nd-ans"></p><p class="nd-why" id="nd-why"></p><a class="nd-go" id="nd-go" href="#/">このページを読む →</a><button type="button" class="nd-reset" id="nd-reset">選び直す</button></div></div><div class="today1"><b>今日やることは、これ1つです</b><br>まず下の全体地図を見て、自分が総合STEP0〜4のどこにいるか決めること。初めての人は総合STEP0から。</div><h2>最初に：このマニュアルの考え方</h2>
 <p>外部の案件は「すごい人」が取るものではありません。<b>手順通りに動いた人</b>が取るものです。<br>文章はテンプレートを型として使ってください。ただし、経歴・実績・対応できる本数など、自分の事実に関わる部分は、必ず自分の内容に直してください。事実と違う書き方は、受注後に必ず困ります。<br>相場の数字は、実際に出品・募集されているページを確認した実データをもとにしています（2026年12月時点）。</p>
 <div class="point"><b>大事な順番</b><br>① 最初は単価より「件数」。実績の数が、次の案件を連れてきます。<br>② 営業（自分から売り込むDM）は、この基礎編ではやりません。やるのは「出品して待つ」と「募集に応募する」だけです。<br>③ 1件終わるごとに、実績と自信が1つ増えます。まず1件、終わらせましょう。</div>
 <div class="point"><b>🗣️ 壁打ち・相談、いつでもOKです</b><br>外部案件の進め方で迷ったら、抱え込まないでください。ジャンル選び・金額の付け方・提案文の添削・相手への返信の相談は、<b>担当講師か、川合</b>まで。「これで合ってる？」の確認だけでも大丈夫です。動く前の相談が、いちばんの近道になります。</div>
@@ -335,11 +373,12 @@ body{padding-top:46px}
 <a class="card" href="#/cases" style="--acc:#7c4dbd"><span class="icon">📖</span><span class="name">事例集</span><span class="desc">人物別の進み方と1日の動き</span></a>
 <a class="card wide" id="home-grad" href="#/next"><span class="icon">🎓</span><span class="name">卒業したら：上級編への入口</span><span class="desc">SNS運用代行・直接の提案について</span></a>
 </div>
-<a class="nextbtn " href="#/ng">次へ：総合STEP0 やってはいけないこと →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>総合STEP0「やってはいけないこと」を読む。</p><ul><li>□ 全体地図を見た</li><li>□ 自分の現在地を決めた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/ng">次へ：総合STEP0 やってはいけないこと（読む目安：約3分）→</a>
 
 <div style="margin-top:28px">
 <h3 style="margin:6px 2px 0;">更新履歴</h3>
 <ul class="small" style="margin:6px 2px 0;line-height:1.9">
+<li>2026-12-16 導線を改善しました（実際に案件を取っている方のフィードバック反映）。冒頭に目的と全体地図を追加し、各章に現在地表示・「今日やること1つ」・章末の次アクションを付け、「次へ」に次に読む場所と読む目安を表示しました。Threads・X運用の詳細は別冊に分けていることも明記し、上級編に投稿設計の型「共感→教育→教育→募集の4ステップ」を追加しました。トップに「悩みから探す」も付けました。今の状態と悩みを選ぶと、読むページを案内します。読み進めている途中の人は、現在地表示を見て続きから進めてください。内容の順番は変わっていません。</li>
 <li>2026-12-13 実際に案件を取っている方のフィードバックを反映しました（応募文の入り・受注前の確認項目・本数の統一・テンプレートの注意・ココナラブログ・紹介のお願い・作業環境・上級者向け案件探し）</li>
 <li>2026-12-09 マニュアルの公開場所をGitHubに移行しました</li>
 <li>2026-12-09 ルートA実践編「業種タイプ別の戦い方」（媒体×業種）を追加しました</li>
@@ -356,8 +395,8 @@ body{padding-top:46px}
 <div class="view" id="view-post" style="--acc:#c2497a">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📱 Threads／X 投稿作成で最初の1件を取る</h2>
-<div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
+<h2>📱 Threads／X 投稿作成で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>架空のお店を1つ決めて、投稿サンプルを5本書くこと。（目安：30分）</div>
+<div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div><div class="point"><b>Threads・X運用の詳しい内容は別冊に分けています</b><br>運用そのものを詳しく学ぶ内容は、別冊「Threads/X集客マニュアル」に分けています。このマニュアルでは、外部案件を取るために必要な範囲だけを扱います。運用を深めたい人は、基礎編を終えてから別冊へ進んでください。</div>
 <div class="point"><b>📓 文章が書ける人は「note」も看板商品になります</b><br>自分の記事そのものを売る方法（作り方・価格・売り方）を、専用ページにまとめました。<br><a class="golink" href="#/note">→ note編：記事を売る</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="post-s1">STEP1 サンプル作り</a><span class="farrow">→</span><a class="fstep jump" data-t="post-s2">STEP2 ココナラ出品</a><span class="farrow">→</span><a class="fstep jump" data-t="post-s3">STEP3 SNSで誘導</a><span class="farrow">→</span><a class="fstep jump" data-t="post-s4">STEP4 募集に応募</a><span class="farrow">→</span><a class="fstep jump" data-t="post-s5">最終STEP 受注→継続</a></div>
@@ -546,7 +585,7 @@ Threads・Xの投稿文を作成します｜現役で毎日投稿中
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプル投稿を10本まで増やす。</p><ul><li>□ お店を1つ決めた</li><li>□ サンプルを5本書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -554,7 +593,7 @@ Threads・Xの投稿文を作成します｜現役で毎日投稿中
 <div class="view" id="view-note" style="--acc:#24917a">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📓 noteで記事を売る（文章の商品を作る）</h2>
+<h2>📓 noteで記事を売る（文章の商品を作る）</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>無料記事のテーマを1つ決めること。経験の棚卸しから選んで大丈夫です。（目安：20分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p>noteは、自分の記事そのものを商品にできる場所です。単発の仕事と違って、書いた記事は寝ている間も売れ続けます。文章が書ける人の、もう1つの看板商品です。</p>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
@@ -667,13 +706,13 @@ Threads・Xの投稿文を作成します｜現役で毎日投稿中
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>テーマ・価格・境目の置き方で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>無料記事を1本書く。</p><ul><li>□ テーマを1つ決めた</li><li>□ 誰の困りごとか言える</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 </div>
 <!-- ============ ライティング ============ -->
 <div class="view" id="view-writing" style="--acc:#2f6690">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>✍️ Webライティングで最初の1件を取る</h2>
+<h2>✍️ Webライティングで最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>サンプル記事のテーマを1つ決めて、見出しだけ書くこと。（目安：20分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <div class="point"><b>進め方の分け方</b><br>クラウドソーシングや求人サイトから応募する人は、SNSアカウント設計を先に終わらせなくても大丈夫です（後回しでOK）。SNSアカウント設計は、<b>SNSから集客する場合</b>のステップです。まずはプロフィール・自己PRとサンプルを作って、応募に進んでください。</div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
@@ -811,7 +850,7 @@ Web記事・ブログ記事の作成（1記事2,000〜3,000文字程度）
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプル記事を1本書き切る。</p><ul><li>□ テーマを決めた</li><li>□ 見出しを書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -819,7 +858,7 @@ Web記事・ブログ記事の作成（1記事2,000〜3,000文字程度）
 <div class="view" id="view-image" style="--acc:#7c4dbd">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🎨 画像作成で最初の1件を取る</h2>
+<h2>🎨 画像作成で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>サンプル画像を1枚作ること。完璧でなくて大丈夫です。（目安：30分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="image-s1">STEP1 サンプル作り</a><span class="farrow">→</span><a class="fstep jump" data-t="image-s2">STEP2 ココナラ出品</a><span class="farrow">→</span><a class="fstep jump" data-t="image-s3">STEP3 SNSで誘導</a><span class="farrow">→</span><a class="fstep jump" data-t="image-s4">最終STEP 受注→継続</a></div>
@@ -929,7 +968,7 @@ Threads・X・Instagramに使える投稿画像を作成します。
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプルを増やして出品ページを作る。</p><ul><li>□ サンプルを1枚作った</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -937,7 +976,7 @@ Threads・X・Instagramに使える投稿画像を作成します。
 <div class="view" id="view-video" style="--acc:#b3402a">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🎬 動画編集で最初の1件を取る</h2>
+<h2>🎬 動画編集で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>サンプル動画を1本、短く作ること。（目安：40分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="video-s1">STEP1 サンプル作り</a><span class="farrow">→</span><a class="fstep jump" data-t="video-s2">STEP2 ココナラ出品</a><span class="farrow">→</span><a class="fstep jump" data-t="video-s3">STEP3 募集に応募</a><span class="farrow">→</span><a class="fstep jump" data-t="video-s4">最終STEP 受注→継続</a></div>
@@ -1062,7 +1101,7 @@ TikTok・リール・YouTubeショート向けの動画編集をします。
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプルを増やして出品ページを作る。</p><ul><li>□ サンプルを1本作った</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1070,7 +1109,7 @@ TikTok・リール・YouTubeショート向けの動画編集をします。
 <div class="view" id="view-script" style="--acc:#00838f">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📝 動画台本・シナリオ作成で最初の1件を取る</h2>
+<h2>📝 動画台本・シナリオ作成で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>サンプル台本を1本、構成だけ書くこと。（目安：30分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p>TikTok・Instagramリール・YouTubeショート／長尺動画の<b>「台本を書く」仕事</b>です。<br>編集はしません。文章だけで受けられるので、パソコンやスマホがあれば始められます。<br>動画編集と並んで募集が多く、編集ができる人より「書ける人」が足りていないジャンルです。</p>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
@@ -1224,7 +1263,7 @@ TikTok・YouTube向けの台本作成（構成＋セリフ全文）
 <p>編集も一緒にできる人は、動画編集のページも見てください。<a class="golink" href="#/video">→ 動画編集ページ</a>　文章の基礎を固めたい人はこちら。<a class="golink" href="#/writing">→ Webライティングページ</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>台本を書き切って出品ページを作る。</p><ul><li>□ 構成を書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1232,7 +1271,7 @@ TikTok・YouTube向けの台本作成（構成＋セリフ全文）
 <div class="view" id="view-admin" style="--acc:#2e7d6b">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🗂️ 事務・オンラインサポートで最初の1件を取る</h2>
+<h2>🗂️ 事務・オンラインサポートで最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>できる事務作業を3つ書き出すこと。（目安：15分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <div class="point"><b>進め方の分け方</b><br>クラウドソーシングや求人サイトから応募する人は、SNSアカウント設計を先に終わらせなくても大丈夫です（後回しでOK）。SNSアカウント設計は、<b>SNSから集客する場合</b>のステップです。まずはプロフィール・自己PRとサンプルを作って、応募に進んでください。</div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
@@ -1317,7 +1356,7 @@ TikTok・YouTube向けの台本作成（構成＋セリフ全文）
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>プロフィールにできることを書く。</p><ul><li>□ できることを3つ書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1325,7 +1364,7 @@ TikTok・YouTube向けの台本作成（構成＋セリフ全文）
 <div class="view" id="view-sns" style="--acc:#c77400">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📈 SNS運用（経験あり）で最初の1件を取る</h2>
+<h2>📈 SNS運用（経験あり）で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>自分のアカウントの投稿を1本出すこと。（目安：15分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="sns-s1">STEP1 数字を整理する</a><span class="farrow">→</span><a class="fstep jump" data-t="sns-s2">STEP2 募集に応募する</a><span class="farrow">→</span><a class="fstep jump" data-t="sns-s3">最終STEP 月額の継続へ</a></div>
@@ -1409,7 +1448,7 @@ Threadsアカウントを5ヶ月運用しています。
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプルと実例をそろえる。</p><ul><li>□ 投稿を1本出した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1419,7 +1458,7 @@ Threadsアカウントを5ヶ月運用しています。
 <div class="view" id="view-webdesign" style="--acc:#4a5db0">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>💻 Webデザインで最初の1件を取る</h2>
+<h2>💻 Webデザインで最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>サンプルページを1枚作ること。（目安：40分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="webdesign-s1">STEP1 道具を決める</a><span class="farrow">→</span><a class="fstep jump" data-t="webdesign-s2">STEP2 見本ページを作る</a><span class="farrow">→</span><a class="fstep jump" data-t="webdesign-s3">STEP3 出品・応募</a><span class="farrow">→</span><a class="fstep jump" data-t="webdesign-s4">最終STEP 受注→継続</a></div>
@@ -1504,7 +1543,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>サンプルを増やして出品ページを作る。</p><ul><li>□ サンプルを1枚作った</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1512,7 +1551,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 <div class="view" id="view-secretary" style="--acc:#8a6d3b">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🧑‍💼 オンライン秘書で最初の1件を取る</h2>
+<h2>🧑‍💼 オンライン秘書で最初の1件を取る</h2><div class="whereami">あなたは今：<b>総合STEP3 ジャンル編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>対応できる時間帯と作業を書き出すこと。（目安：15分）</div>
 <div class="point"><b>ここは総合STEP3（ジャンル編）です</b><br>総合STEP1の土台作り（準備編 → プロフィール・自己PR → SNSアカウント設計）がまだの人は、先にそちらを終わらせてください。土台がないまま応募すると、選ばれずに止まります。<br><a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/portfolio">→ プロフィール・自己PR</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></div>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="secretary-s1">STEP1 できることを棚卸し</a><span class="farrow">→</span><a class="fstep jump" data-t="secretary-s2">STEP2 募集に応募する</a><span class="farrow">→</span><a class="fstep jump" data-t="secretary-s3">最終STEP 月額の継続へ</a></div>
@@ -1591,7 +1630,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 </ul>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>プロフィールに条件を書く。</p><ul><li>□ 時間帯を決めた</li><li>□ 作業を書き出した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -1599,7 +1638,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 <div class="view" id="view-crowd" style="--acc:#c05a05">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🏢 クラウドソーシング/求人サイトで案件を取る（クラウドワークス中心）</h2>
+<h2>🏢 クラウドソーシング/求人サイトで案件を取る（クラウドワークス中心）</h2><div class="whereami">あなたは今：<b>媒体編（総合STEP3で使う）</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>使う媒体を1つ選ぶこと。迷ったらクラウドワークスから。（目安：10分）</div>
 <p>ジャンル編はこちら：<a class="golink" href="#/post">→ 投稿作成</a><a class="golink" href="#/writing">→ ライティング</a><a class="golink" href="#/image">→ 画像作成</a><a class="golink" href="#/video">→ 動画編集</a><a class="golink" href="#/script">→ 台本作成</a><a class="golink" href="#/admin">→ 事務</a><a class="golink" href="#/sns">→ SNS運用</a><a class="golink" href="#/webdesign">→ Webデザイン</a><a class="golink" href="#/secretary">→ オンライン秘書</a></p>
 <p>媒体ごとに「勝ち方」が違います。まず媒体を選んでください。全部の媒体に共通する考え方は、このページの下にあります。</p>
 <div class="cards">
@@ -1642,7 +1681,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
 <p><a class="mini-btn" href="#/jobsites">継続の業務委託は「求人サイトで探す（Indeedなど）」も見る →</a></p>
-<a class="nextbtn " href="#/crowd-cw">次へ：クラウドワークス編 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>選んだ媒体のページを読む。</p><ul><li>□ 媒体を1つ選んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-cw">次へ：クラウドワークス編（読む目安：約5分）→</a>
 
 </div>
 
@@ -1650,7 +1689,7 @@ LP・ホームページ制作｜テンプレート活用で早く・安く作り
 <div class="view" id="view-crowd-cw" style="--acc:#d97b16">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAmVBMVEX///8AAAAAarYAZ7WNjY3h4eHb29v8/PwAZbRAQEChoaEdHR0iIiL4+Pi7u7vS0tLExMSsrKwTExPMzMwAYLLt7e1sbGwYGBiXl5c6Ojp2dnaCgoINDQ3n5+cnJyf2+/5FjMYvLy9VVVVgYGAZc7qkyONHR0fP4/Gx0emMudx5rdZpn85hlMhWjMW/2u3l8PgkgcFUmMwAWrAKql1XAAACkElEQVR42u2U2XaiQBCGKZVF9lUFRSOIBE1E5/0fbqoXNBrIySQ5MxdT3wU00FV/bY2iEARBEARBEATxb9hsNj/vVG+rw/lXHBvGmGMYRhzHu+ZU/4jYpjk+oevRI2NjdH55/rZE3Zx7vctcxrtL+w3vl13Mq2Lcud5d6rZtNy2jwuziUfW1PKqn0fn10DTN8fWagzF+OT14q6vDaNd8obPP5yNGytdtdYm5hHHpLXpdXQ5/msS7ytbH0e7Dln673fqppt/AX8DVel46jugBv+n9hon7Kf8BmD6CKgUwhBzMPXab4OPCTzNFyaaC5BZDWkRoGKEHy7Lm26E5ybhbmKGAxTaqioJmEKKszgUCf1YoSim2gXPLXLwIUYBhDQhoa7FvicuIgR6kL8i5gO+6AQqkpmkG6foW2VJsmiqqi8B+wD8Arwi4um9yXJ09eZ4GYYICqtxYltgJ3c6ulgWs+HXGnzww+wVKKRBqjqxVwQRy3gYHBUz1jYAHt74CjzlkqfNORv0CqYgAUkzZWq/XNjOQAlvWZCY5QeMsQ4EFftBYpzIH9XOROh+oaZn0Cyy5sHmNzA9xVRQJi3bBBMr9FqAUH6MV6Ipn2baNAhPuWJZ+fy3lu3lnl3y67vRN8ORqwlasB0kwmXT1DNHCQ3K5aQGBKBB8eCaWLNiuZFIqn24TcQ66MLqyv8Gbp1wKk7S9QfczEI3GIQkKuXSmwJWkAH+1CCG7z34rjkWUQuEAtnHoJIOcBA8NVj4u1MIGPoRvBfC83DcyxyDYsXBmgHkUMB8WMJ3uTIhSqinGEz0IhGK27hIoVNE3vOXFauhfcVtdJ0Hr3Gru9deQO4+WnZ6jKx/8EgmCIAiCIAiCIAjif+c3D7EqFSrxWT4AAAAASUVORK5CYII=" alt="クラウドワークス">クラウドワークス編</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAmVBMVEX///8AAAAAarYAZ7WNjY3h4eHb29v8/PwAZbRAQEChoaEdHR0iIiL4+Pi7u7vS0tLExMSsrKwTExPMzMwAYLLt7e1sbGwYGBiXl5c6Ojp2dnaCgoINDQ3n5+cnJyf2+/5FjMYvLy9VVVVgYGAZc7qkyONHR0fP4/Gx0emMudx5rdZpn85hlMhWjMW/2u3l8PgkgcFUmMwAWrAKql1XAAACkElEQVR42u2U2XaiQBCGKZVF9lUFRSOIBE1E5/0fbqoXNBrIySQ5MxdT3wU00FV/bY2iEARBEARBEATxb9hsNj/vVG+rw/lXHBvGmGMYRhzHu+ZU/4jYpjk+oevRI2NjdH55/rZE3Zx7vctcxrtL+w3vl13Mq2Lcud5d6rZtNy2jwuziUfW1PKqn0fn10DTN8fWagzF+OT14q6vDaNd8obPP5yNGytdtdYm5hHHpLXpdXQ5/msS7ytbH0e7Dln673fqppt/AX8DVel46jugBv+n9hon7Kf8BmD6CKgUwhBzMPXab4OPCTzNFyaaC5BZDWkRoGKEHy7Lm26E5ybhbmKGAxTaqioJmEKKszgUCf1YoSim2gXPLXLwIUYBhDQhoa7FvicuIgR6kL8i5gO+6AQqkpmkG6foW2VJsmiqqi8B+wD8Arwi4um9yXJ09eZ4GYYICqtxYltgJ3c6ulgWs+HXGnzww+wVKKRBqjqxVwQRy3gYHBUz1jYAHt74CjzlkqfNORv0CqYgAUkzZWq/XNjOQAlvWZCY5QeMsQ4EFftBYpzIH9XOROh+oaZn0Cyy5sHmNzA9xVRQJi3bBBMr9FqAUH6MV6Ipn2baNAhPuWJZ+fy3lu3lnl3y67vRN8ORqwlasB0kwmXT1DNHCQ3K5aQGBKBB8eCaWLNiuZFIqn24TcQ66MLqyv8Gbp1wKk7S9QfczEI3GIQkKuXSmwJWkAH+1CCG7z34rjkWUQuEAtnHoJIOcBA8NVj4u1MIGPoRvBfC83DcyxyDYsXBmgHkUMB8WMJ3uTIhSqinGEz0IhGK27hIoVNE3vOXFauhfcVtdJ0Hr3Gru9deQO4+WnZ6jKx/8EgmCIAiCIAiCIAjif+c3D7EqFSrxWT4AAAAASUVORK5CYII=" alt="クラウドワークス">クラウドワークス編</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>クラウドワークスに登録して、プロフィールを埋めること。（目安：30分）</div>
 <p>登録はこちら：<a class="golink" href="https://crowdworks.jp" target="_blank" rel="noopener">公式サイト：クラウドワークス ↗</a></p>
 <p>この媒体を使うジャンル：<a class="golink" href="#/post">→ 投稿作成</a><a class="golink" href="#/writing">→ Webライティング</a><a class="golink" href="#/video">→ 動画編集</a><a class="golink" href="#/script">→ 動画台本・シナリオ作成</a></p>
 <h3>この媒体の特徴</h3>
@@ -1742,7 +1781,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>プロジェクト募集に見せかけた勧誘メッセージ（「詳細はLINEで」と媒体の外へ誘導するもの）／タスク形式で個人情報を細かく入力させるもの／仮払いが終わる前に作業を始めさせる相手。この3つは断ってください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/crowd-lancers">次へ：ランサーズ編 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>募集を3件見て、応募できそうなものを1件選ぶ。</p><ul><li>□ 登録した</li><li>□ プロフィールを埋めた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-lancers">次へ：ランサーズ編（読む目安：約4分）→</a>
 
 </div>
 
@@ -1750,7 +1789,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-crowd-lancers" style="--acc:#2b6cb0">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAE7klEQVR42u2dz29UVRTHP+feN53+mNIiEq3GNCZtorgR0bKw0ogsXIig/4BbIRKj0UhiIiHGqAmRGA2wMyw0rgxI3IGmUKLAxqVJSYwaBIJIS6fAzLx7j4vnlIoNDKHzXhPOZ9U0L+n0+7n3vHvfm5wr/A8VEB0ce6VzarZ7NDh9UZQxYBiRLoxbo3oVmFRh3Gs8uPJSeeL06c9qzWznXyo3/KwAlZFXnxHlTZD14vwyRUGjBXs7iEMQVMM0KkcUPq2e2nP0xqz9f3+h0jdy/m1F9orveBy0DCEuIMtoYRpAVHBd+ORRCC93PfhkqJ059SPs1GaeMhfu2A7fe/Xc++C3IwIxpgjegr9zEygB5xJUQeKHM533vcf4zgCoy+oS2jt79g3w7yCqaIgIiYW/OMUIIckyVUXd9izrrOIIQGXt1lFRPQSuH4KCWPBtK0teIE6pyMbqiT0Tfuj5beXZK7oLX1pNDAERZ0G1bTIIqgFf6hYNyweGHjvoLlysjSpxAzFVxEpOLgUppqqqG6bqPU+7gNssLlmW3bGx0d9+HEQVl/SGNG52wLqsNlndz7UUoQqsSwSG0Wjh512INCIw7OzxQqEToctqfvE3BMMEmACjKJJi7j0tLrpUUROw+IQQaSVaJ9K6LBPQ+haks6OEc3JTBQI00kCI0QQsys3GCfV6YOU9FXa+9hIPP3AvjTTi3IKVh8Q79h88zpff/URXZ4kY1QTcKapKuaPEsyOPMDiw4pbXH//5tM2AdkioXqkRQiSiuAVqvJK9uq43UlsFtQPvBO8dojcRcDurJdsHGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEmADDBJgAwwSYAMMEmADDBJgAwwSYACMnkqX84UKIhEZKveHb3i1FBEpJYgLgesv2TetX89D9yyklCe3qnaVR8Ynj7IVpPv/qCJemZ0kSj6raDFizapA1qwZz+Vt/nPubL745xsVL1et9be92Aara9iDivx1bZmavETX/plBLWoCItL+jtWa96ZwrpjWOrYJsGWoCDBNgG7F8N1hR55r2acF94aIqihAKaotZQONWodJdxns3d4pckTQ/Q6W7XEiTwCTv8Gv1Bj+c/OWmjVtznQERSonj1z//olZv5C5Beke2aL4SoOSTW7YuzvvRR4xKI6TkvRcroHErXKs3WGp90YViNmPFNG71S3PxpXfLo4gi/lHbBxgmwAQYJmDpCcgOoDeKWY1cdQqTiFPAliY5Ro84VZh0wFFyfQtqzDu99qjziTugMZ0BJ0C0cNpOBCca08ueeMD1d8weF5HDuERQK0M5FB/FJSK4wytXlCcEoLJ266ioHgLXD8EOd25r6fECcUpFNlZP7JnwoFI/88Lv5YEnIuI2ZN+KshO22xB+nHvWHcOO6ql9X4OKyw6MQmZ6BnYj8SNUBPEOJbWV0aIVnTTLVATCxzM9A7sBAdHmKJcsbJW+kS1vBeRdcaU+Ykr2ykKE698YNFoNHlVwDpegsTHt0Q+mT+7d1Rz0gM4PVZojvvLU1nUCryP6nIjvUxTUFki3hTgEQWO4DPq9Cp9UT+47dmPWC4xqFRAdGtpWvrC8NhrEbRJlDBi28+db3+ECkyqM+yjf9vdcmfhtfP+1ZrbzL/0HDZzjeeJezw0AAAAASUVORK5CYII=" alt="ランサーズ">ランサーズ編</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAE7klEQVR42u2dz29UVRTHP+feN53+mNIiEq3GNCZtorgR0bKw0ogsXIig/4BbIRKj0UhiIiHGqAmRGA2wMyw0rgxI3IGmUKLAxqVJSYwaBIJIS6fAzLx7j4vnlIoNDKHzXhPOZ9U0L+n0+7n3vHvfm5wr/A8VEB0ce6VzarZ7NDh9UZQxYBiRLoxbo3oVmFRh3Gs8uPJSeeL06c9qzWznXyo3/KwAlZFXnxHlTZD14vwyRUGjBXs7iEMQVMM0KkcUPq2e2nP0xqz9f3+h0jdy/m1F9orveBy0DCEuIMtoYRpAVHBd+ORRCC93PfhkqJ059SPs1GaeMhfu2A7fe/Xc++C3IwIxpgjegr9zEygB5xJUQeKHM533vcf4zgCoy+oS2jt79g3w7yCqaIgIiYW/OMUIIckyVUXd9izrrOIIQGXt1lFRPQSuH4KCWPBtK0teIE6pyMbqiT0Tfuj5beXZK7oLX1pNDAERZ0G1bTIIqgFf6hYNyweGHjvoLlysjSpxAzFVxEpOLgUppqqqG6bqPU+7gNssLlmW3bGx0d9+HEQVl/SGNG52wLqsNlndz7UUoQqsSwSG0Wjh512INCIw7OzxQqEToctqfvE3BMMEmACjKJJi7j0tLrpUUROw+IQQaSVaJ9K6LBPQ+haks6OEc3JTBQI00kCI0QQsys3GCfV6YOU9FXa+9hIPP3AvjTTi3IKVh8Q79h88zpff/URXZ4kY1QTcKapKuaPEsyOPMDiw4pbXH//5tM2AdkioXqkRQiSiuAVqvJK9uq43UlsFtQPvBO8dojcRcDurJdsHGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEGCbABBgmwAQYJsAEmADDBJgAwwSYAMMEmADDBJgAwwSYACMnkqX84UKIhEZKveHb3i1FBEpJYgLgesv2TetX89D9yyklCe3qnaVR8Ynj7IVpPv/qCJemZ0kSj6raDFizapA1qwZz+Vt/nPubL745xsVL1et9be92Aara9iDivx1bZmavETX/plBLWoCItL+jtWa96ZwrpjWOrYJsGWoCDBNgG7F8N1hR55r2acF94aIqihAKaotZQONWodJdxns3d4pckTQ/Q6W7XEiTwCTv8Gv1Bj+c/OWmjVtznQERSonj1z//olZv5C5Beke2aL4SoOSTW7YuzvvRR4xKI6TkvRcroHErXKs3WGp90YViNmPFNG71S3PxpXfLo4gi/lHbBxgmwAQYJmDpCcgOoDeKWY1cdQqTiFPAliY5Ro84VZh0wFFyfQtqzDu99qjziTugMZ0BJ0C0cNpOBCca08ueeMD1d8weF5HDuERQK0M5FB/FJSK4wytXlCcEoLJ266ioHgLXD8EOd25r6fECcUpFNlZP7JnwoFI/88Lv5YEnIuI2ZN+KshO22xB+nHvWHcOO6ql9X4OKyw6MQmZ6BnYj8SNUBPEOJbWV0aIVnTTLVATCxzM9A7sBAdHmKJcsbJW+kS1vBeRdcaU+Ykr2ykKE698YNFoNHlVwDpegsTHt0Q+mT+7d1Rz0gM4PVZojvvLU1nUCryP6nIjvUxTUFki3hTgEQWO4DPq9Cp9UT+47dmPWC4xqFRAdGtpWvrC8NhrEbRJlDBi28+db3+ECkyqM+yjf9vdcmfhtfP+1ZrbzL/0HDZzjeeJezw0AAAAASUVORK5CYII=" alt="ランサーズ">ランサーズ編</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>ランサーズに登録して、プロフィールを埋めること。（目安：30分）</div>
 <p>登録はこちら：<a class="golink" href="https://www.lancers.jp" target="_blank" rel="noopener">公式サイト：ランサーズ ↗</a></p>
 <p>この媒体を使うジャンル：<a class="golink" href="#/writing">→ Webライティング</a><a class="golink" href="#/video">→ 動画編集</a><a class="golink" href="#/script">→ 動画台本・シナリオ作成</a></p>
 <h3>この媒体の特徴</h3>
@@ -1822,7 +1861,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>「手数料がもったいないから直接契約に」と持ちかける相手（トラブル時に守られません）／スカウトの形で教材や講座を売る相手。直接の話が出たら、媒体の中に戻して進めてください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/crowd-coconala">次へ：ココナラ編 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>募集を3件見て、応募できそうなものを1件選ぶ。</p><ul><li>□ 登録した</li><li>□ プロフィールを埋めた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-coconala">次へ：ココナラ編（読む目安：約5分）→</a>
 
 </div>
 
@@ -1830,7 +1869,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-crowd-coconala" style="--acc:#3d9970">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABZVBMVEX/////mQCwM90izLv/6gAAnf/uRJn/lQAAmf/tOZWtJNzXpu3/zJ3/9J2dzv/2q8yi5Nz/+tT6gjLtPp8Zv8/xRZXEOcr6g0nN4VoAysEjzrcQrOsAoP+tMuD//Pj/nQD/0wC0NNjLOsL/uAD/5AD/2wC2ReDWPbW+N8+NSePa9vPCK8fwOZHtMpr6fT/hp+P8wqz/7dX/t1f/x4P/3Lf/+Ov/umn/oyb/r0z/16P+6+r+uXn+9Pv5usv9mlL72ezxZJjzgrn2osrvVaL0YWj5wdzwUIX9kRz6zeLydrH1bGb85O/wY6nyW3f0kcD4dkX/qADhldjgs/K9VuDeQKzs0vfWmu3/xgDKgejz5PqKRO6MvYnw7hedO+BPffRY052s3V5kae1m1I3U5DuCWugxh/h814BDz6uS2m/CauTCkOy40/uf3P8Oqv/b8P93xv9guf/E5P/j9t4WuNlr2cwAsd/l77IxNwN9AAAC5klEQVR42u3YbVcSQRQH8IGd2dnFAgSx0N0IkA5YVpyejkX1wixNMwosPeExQyRPglDW52+AYll2dmBnd45v9v8B7m/n7sPMXRBkZz4hMxO/FmAH+MDlAyF2bt9RmVm5i9kBM+zci0zI/SvsAD9+/PgRmhu9iCtfXE2Rb2XqwUMh1Z8+w8MPPk4VPa///AUe2VJwwOv6L2Nju9aqp+XXVl6Nb4v4ySOvqpfWVfn1G8vGix97BWyqsvyWurd7kYhKyssJTKmPvXgh1tX+QeVdirYC1zdha3gSek89/rh8F0oR46gVEwFsqyKBHVUdPSxSAVx00R3VfBqlA7O89Te2x+rbtIgPKO2sWc/TNADf5AJKsipPBeAs5AE2NqkTAQUoLzkHtj5k0ul0PhNPTATI9UPnQCWk9wYcPZ2JTwDwZ+gc2K/o/2coXR9bxDiQg86BkHlO0/N2wODqHQO71lGwmqAAuN9950CpYh020xkKUM5BHmC/Qh9o89VRABvdcQp8DNmMzHrVAHB2CfICe3ZAcPDI9gBchpAbYA7+pE+xQApaM8v9jI61KTgfy+YEAoT4UoPuAGb5I0Wbk6S6K+BUt7/6Yw0hAkgnNRfAJ9seHTQQGgBS0wUAKtQl6Ef98v8Akm/cAP1NUxAyA+Y+OfrY7VnLFxqaBUg2v9f4AHDLvIaD42H1UaDfpzoXsHsaMl09QnZAsnnCA4DSjCEUkGYPEOJrDfLsyeBHo1AokCfHXN0KkBxyAQC0NBKEJgO9N5sHaJ8rCE0FNOuQ7+jY0aYDpMMa9+FXU6YBpCY30D6fCpC4AQC6imCArOJMmQj8dDejdUZuBR1YdjnFdjuCAZJwawD8XhAEgPYAaAkDQLe/Bi1JA7z62xJGCloUCYB2B2mU2xz18I9XS2lZ6l94+8+u/UvEHTYJc0kxN8DIsrj+GMZFL1Hgx48fPx7kKjt/ohNyFmYHQHauU3dgIwuLCjvuAcSOD1w+8Be5l34HH/ozewAAAABJRU5ErkJggg==" alt="ココナラ">ココナラ編</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAABZVBMVEX/////mQCwM90izLv/6gAAnf/uRJn/lQAAmf/tOZWtJNzXpu3/zJ3/9J2dzv/2q8yi5Nz/+tT6gjLtPp8Zv8/xRZXEOcr6g0nN4VoAysEjzrcQrOsAoP+tMuD//Pj/nQD/0wC0NNjLOsL/uAD/5AD/2wC2ReDWPbW+N8+NSePa9vPCK8fwOZHtMpr6fT/hp+P8wqz/7dX/t1f/x4P/3Lf/+Ov/umn/oyb/r0z/16P+6+r+uXn+9Pv5usv9mlL72ezxZJjzgrn2osrvVaL0YWj5wdzwUIX9kRz6zeLydrH1bGb85O/wY6nyW3f0kcD4dkX/qADhldjgs/K9VuDeQKzs0vfWmu3/xgDKgejz5PqKRO6MvYnw7hedO+BPffRY052s3V5kae1m1I3U5DuCWugxh/h814BDz6uS2m/CauTCkOy40/uf3P8Oqv/b8P93xv9guf/E5P/j9t4WuNlr2cwAsd/l77IxNwN9AAAC5klEQVR42u3YbVcSQRQH8IGd2dnFAgSx0N0IkA5YVpyejkX1wixNMwosPeExQyRPglDW52+AYll2dmBnd45v9v8B7m/n7sPMXRBkZz4hMxO/FmAH+MDlAyF2bt9RmVm5i9kBM+zci0zI/SvsAD9+/PgRmhu9iCtfXE2Rb2XqwUMh1Z8+w8MPPk4VPa///AUe2VJwwOv6L2Nju9aqp+XXVl6Nb4v4ySOvqpfWVfn1G8vGix97BWyqsvyWurd7kYhKyssJTKmPvXgh1tX+QeVdirYC1zdha3gSek89/rh8F0oR46gVEwFsqyKBHVUdPSxSAVx00R3VfBqlA7O89Te2x+rbtIgPKO2sWc/TNADf5AJKsipPBeAs5AE2NqkTAQUoLzkHtj5k0ul0PhNPTATI9UPnQCWk9wYcPZ2JTwDwZ+gc2K/o/2coXR9bxDiQg86BkHlO0/N2wODqHQO71lGwmqAAuN9950CpYh020xkKUM5BHmC/Qh9o89VRABvdcQp8DNmMzHrVAHB2CfICe3ZAcPDI9gBchpAbYA7+pE+xQApaM8v9jI61KTgfy+YEAoT4UoPuAGb5I0Wbk6S6K+BUt7/6Yw0hAkgnNRfAJ9seHTQQGgBS0wUAKtQl6Ef98v8Akm/cAP1NUxAyA+Y+OfrY7VnLFxqaBUg2v9f4AHDLvIaD42H1UaDfpzoXsHsaMl09QnZAsnnCA4DSjCEUkGYPEOJrDfLsyeBHo1AokCfHXN0KkBxyAQC0NBKEJgO9N5sHaJ8rCE0FNOuQ7+jY0aYDpMMa9+FXU6YBpCY30D6fCpC4AQC6imCArOJMmQj8dDejdUZuBR1YdjnFdjuCAZJwawD8XhAEgPYAaAkDQLe/Bi1JA7z62xJGCloUCYB2B2mU2xz18I9XS2lZ6l94+8+u/UvEHTYJc0kxN8DIsrj+GMZFL1Hgx48fPx7kKjt/ohNyFmYHQHauU3dgIwuLCjvuAcSOD1w+8Be5l34HH/ozewAAAABJRU5ErkJggg==" alt="ココナラ">ココナラ編</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>ココナラに登録して、出品の下書きを作ること。（目安：30分）</div>
 <p>登録はこちら：<a class="golink" href="https://coconala.com" target="_blank" rel="noopener">公式サイト：ココナラ ↗</a></p>
 <p>この媒体を使うジャンル：<a class="golink" href="#/post">→ 投稿作成</a><a class="golink" href="#/image">→ 画像作成</a><a class="golink" href="#/video">→ 動画編集</a><a class="golink" href="#/script">→ 動画台本・シナリオ作成</a></p>
 <h3>この媒体の特徴</h3>
@@ -1916,7 +1955,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>購入前に外部の連絡先へ誘導する相手（規約違反です）／購入前に大量の無償作業を求める相手／評価と引き換えに条件を変えようとする相手。やり取りは購入後のトークルームの中で完結させてください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/crowd-mamaworks">次へ：ママワークス編 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>出品ページを公開する。</p><ul><li>□ 登録した</li><li>□ 下書きを作った</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-mamaworks">次へ：ママワークス編（読む目安：約3分）→</a>
 
 </div>
 
@@ -1924,7 +1963,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-crowd-mamaworks" style="--acc:#c2497a">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAKlBMVEVHcEwAAAAAAAAAAAAAAAAAAAAAAAD98AD+7AD97gD+6wH+6wEAAAD/6QFlPQlvAAAADHRSTlMAHt5uQryYL5plwdwpxK7jAAAB30lEQVR42u2WuU7DQBCGN3eAIJlAmSJAShdp6FJEok2RKJQp8gAuKKGjo+UFkCihiMQjOIdTTUHHEe27MN4ZE69tsC26aP8iI+/OZ8+1qwhhZGRkZLSzql3n869LmQ94lPIuFyClfM8LyBxZ1Gc+8JLZ/0aSNg854iG95gXe/gkUHLjybdWGVXh9P/DfRN7kAIBve2hHkbYpPen+JfSDUyGavoXwzgEDun9Z+UFbkJ2Gtg7J/1MHGuToVvDHBpjHgY8YMD9CADPolG3w4sCXDkz80rTAQ0bRUx2YRUMqAAyFKKqolG1v9/ZwVmvRLmDoFleqq6wb2ry9R+pZj6hHlUR/j3ripvR/AgsGVJcHerMTBLBkQBW0CGtav7SS/aucpc3lKdEHMTVqiL2IABV2dFTOqmgWdWfFYxMBsI59zr3PIXZDuVRiQINXWvxmwSE6BBQTgIUGboG5thwCPKF9m6vFZykJ4PFsdgJgRbkvOdJYldykvuAhWScD4iTybCvP6s+kgMg0Kv5pstTTOg0YqHf698JwW4K/RJUHni3tePw6XFMCPPXQFelJwBhHEYMaHUPqsFMSvop8maQDfO2UMwOqQji6DQiObZpKdP8F90IGXZyNuV7n5o+KkZHRLukbh0ZZMxEPaUQAAAAASUVORK5CYII=" alt="ママワークス">ママワークス編</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgBAMAAAAQtmoLAAAAKlBMVEVHcEwAAAAAAAAAAAAAAAAAAAAAAAD98AD+7AD97gD+6wH+6wEAAAD/6QFlPQlvAAAADHRSTlMAHt5uQryYL5plwdwpxK7jAAAB30lEQVR42u2WuU7DQBCGN3eAIJlAmSJAShdp6FJEok2RKJQp8gAuKKGjo+UFkCihiMQjOIdTTUHHEe27MN4ZE69tsC26aP8iI+/OZ8+1qwhhZGRkZLSzql3n869LmQ94lPIuFyClfM8LyBxZ1Gc+8JLZ/0aSNg854iG95gXe/gkUHLjybdWGVXh9P/DfRN7kAIBve2hHkbYpPen+JfSDUyGavoXwzgEDun9Z+UFbkJ2Gtg7J/1MHGuToVvDHBpjHgY8YMD9CADPolG3w4sCXDkz80rTAQ0bRUx2YRUMqAAyFKKqolG1v9/ZwVmvRLmDoFleqq6wb2ry9R+pZj6hHlUR/j3ripvR/AgsGVJcHerMTBLBkQBW0CGtav7SS/aucpc3lKdEHMTVqiL2IABV2dFTOqmgWdWfFYxMBsI59zr3PIXZDuVRiQINXWvxmwSE6BBQTgIUGboG5thwCPKF9m6vFZykJ4PFsdgJgRbkvOdJYldykvuAhWScD4iTybCvP6s+kgMg0Kv5pstTTOg0YqHf698JwW4K/RJUHni3tePw6XFMCPPXQFelJwBhHEYMaHUPqsFMSvop8maQDfO2UMwOqQji6DQiObZpKdP8F90IGXZyNuV7n5o+KkZHRLukbh0ZZMxEPaUQAAAAASUVORK5CYII=" alt="ママワークス">ママワークス編</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>登録して、プロフィールを埋めること。（目安：30分）</div>
 <p>登録はこちら：<a class="golink" href="https://mamaworks.jp" target="_blank" rel="noopener">公式サイト：ママワークス ↗</a></p>
 <p>この媒体を使うジャンル：<a class="golink" href="#/admin">→ 事務・オンラインサポート</a><a class="golink" href="#/secretary">→ オンライン秘書</a><a class="golink" href="#/writing">→ Webライティング</a></p>
 <h3>この媒体の特徴</h3>
@@ -1985,7 +2024,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>在宅の仕事の名目で、登録料や研修費を先に求める募集（本物の求人では取りません）／会社情報が確認できない募集。応募前に会社名と住所を検索して、実在を確認してください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/crowd-shufti">次へ：シュフティ編 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>募集を3件見る。</p><ul><li>□ 登録した</li><li>□ プロフィールを埋めた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-shufti">次へ：シュフティ編（読む目安：約2分）→</a>
 
 </div>
 
@@ -1993,7 +2032,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-crowd-shufti" style="--acc:#718096">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABlklEQVR42u2Xv0sCYRjHP3e+eaWXSaAlFk39oqWyQMJJImiNiIZoa28Mapb+hZqixSByamhoiYYcrIaghIRsCaMfiFpEZbY4FCec4d1J4Hd8eOH74Xm+793zSoFoAqAXWAcmARfmKgccAivAtQD6gTjgxhq5gBkgDARlIGKh+U+5gYgot70qjXpUQn43Ix4Vb0sTbYogtHteC8SUqGbmXoedtfEeJnyGx0MVeiccQmYj3Ee3qpgyB1nvwOJgZ0XzkkEAuh0Id2nzuXWVYfPijvev3xiJ+YDm7NjOaW0d6Gpt1gJcZjTmpo3ALkuaWuGjaF0GzJYUiCZKenM0Wj9zUfcONACE3r39y9025TvQyEADoAHwrwBeKvwlnU026wDSuTdNbWnIh2KTrQHYTz9pagsDHRzPjhCfGzUfIJZ65OyhoDWRQFRYbAwHKJZKLB+lOLh9rnppFeW3mmEL/+tnkbWTG7aT90z3tDPsUfE7FdxKxTAWpEA0sVd+q9VDMRlYBbJ1MM8CqzKQBIJADMhbYJwvewWB5DenvmHUQIbKBwAAAABJRU5ErkJggg==" alt="シュフティ">シュフティ編</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABlklEQVR42u2Xv0sCYRjHP3e+eaWXSaAlFk39oqWyQMJJImiNiIZoa28Mapb+hZqixSByamhoiYYcrIaghIRsCaMfiFpEZbY4FCec4d1J4Hd8eOH74Xm+793zSoFoAqAXWAcmARfmKgccAivAtQD6gTjgxhq5gBkgDARlIGKh+U+5gYgot70qjXpUQn43Ix4Vb0sTbYogtHteC8SUqGbmXoedtfEeJnyGx0MVeiccQmYj3Ee3qpgyB1nvwOJgZ0XzkkEAuh0Id2nzuXWVYfPijvev3xiJ+YDm7NjOaW0d6Gpt1gJcZjTmpo3ALkuaWuGjaF0GzJYUiCZKenM0Wj9zUfcONACE3r39y9025TvQyEADoAHwrwBeKvwlnU026wDSuTdNbWnIh2KTrQHYTz9pagsDHRzPjhCfGzUfIJZ65OyhoDWRQFRYbAwHKJZKLB+lOLh9rnppFeW3mmEL/+tnkbWTG7aT90z3tDPsUfE7FdxKxTAWpEA0sVd+q9VDMRlYBbJ1MM8CqzKQBIJADMhbYJwvewWB5DenvmHUQIbKBwAAAABJRU5ErkJggg==" alt="シュフティ">シュフティ編</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>登録して、できそうな仕事を3件見ること。（目安：20分）</div>
 <p>登録はこちら：<a class="golink" href="https://www.shufti.jp" target="_blank" rel="noopener">公式サイト：シュフティ ↗</a></p>
 <p>この媒体を使うジャンル：<a class="golink" href="#/writing">→ Webライティング</a><a class="golink" href="#/admin">→ 事務・オンラインサポート</a></p>
 <h3>この媒体の特徴</h3>
@@ -2025,7 +2064,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>アンケートや入力の形で、住所・口座など個人情報を細かく入れさせるタスク／単価に見合わない量の個人情報を求めるタスク。情報の入力を求めるタスクは、出す相手を確認してから受けてください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/crowd-others">次へ：その他の媒体 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>1件に応募する。</p><ul><li>□ 登録した</li><li>□ 仕事を3件見た</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/crowd-others">次へ：その他の媒体（読む目安：約2分）→</a>
 
 </div>
 
@@ -2033,7 +2072,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-crowd-others" style="--acc:#5a6b7f">
 <a class="back" href="#/crowd">← クラウドソーシング編にもどる</a>
 <section>
-<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAclBMVEVHcEzQMBwGBQZpOzXVKRIJCAnPMh9gKyXKOikXDAzZLBehNCcDAwMDAwPWKBDRLBjUKxUpDwpwlo4AAAAU5+EJCQknExINDA3aJQwCAwPLJg/ZHwKZIRBMFQx0HRDwqJ20JBDfSjjYEQDlcGH2zcjohXmLCaX2AAAAGHRSTlMAfTcG1n5aDDod+xpQZeqcu/4CAgGjuseB+ZB1AAADPklEQVR42u1Y6XKbMBAWkkEIxGHAGXEau8n7v2J3JYzxkaaDxI92+IKJAc9+e68EITt27NixY8eOfxBeuDGByreVHyrlbSk+VYCs2Ep+rAwOwTbyg8NEoKJ4A+099QDXsQ4P6gkecyieZ1ppj8P3qijiQAf74Ew+y1FesFA5ziK446zmUP/oIf0rLAiVOmLw3irLkPbgIJ1YCN5IX+9XmiFzkz+priw2q8vNGSPjoLuBI3R4y1M99QhZU1N5+IzbiS/DOQCFSNAgMIMlxT27Mrt64ChjUrJgBQnSwyKd0ITIqjHF6b2gPnzf/xgA8N8/3RNM2WaoyZSKSSF41jTNKGIh/Hk8KGWTqroDGR9URWUiokgB7aIyP0ALPbsUeiyyMghJubjO7xqsHJDPVVy+MTG3akJ/dAHTbTVdGwUzgt/1iUcNVjeM2xD7tpSCaBrSKwny2/D6rkpuYy5aSRDN8/GdD9hiSq9s1MsJ/BLHIFe2BKYKVNebZUQY8/uMCHR4x36wJzjW9XIxEUWLi/FYd9Yuqmttwfi8bGm0deahlQV1jbL7Y/ck39w41o0lQVMP+qxp2stldlI9PejWExTRLGGojyjnev4FJDeCoy2B7mQ3AlS3BYL2eona1hGB7gTom6Y/oqu/zp+fZw0d31oTjBa9iKEJqOLY62RBC65gwfW6IGhsBkIwETRTQU0xaHXeGgJkPqzf8oCPBnT10JkiO39dossFcwnyFB90YEBusXDJUBB4eUALIgjBhBarGAl6y6HPIQrjYD6Ti9Tson66Tyw2hQW2fAxj3zzHoNPBUfbbWjNUTGN4KLTup4H9t4s705i1j5atYvhpXv+1l7g3N0+g0Md8I3ezx2HByx5TZ6279yIlf2VIM4fvXSpSBdmj+Nz9Zh/qlcdhEIZxtdnblqLAhfX+Vu7bCNzivbhyB5pIDnsoSilJKKcJZZy6lF8mVFI/8ZNEEpnQBOBLpxYIIUrYBArGieAl53DNnQnnrOSMlHiAVA5LVC44YxUnzE0swDO+hI8v6QnOJ7iQpUx8SqibOEiIsBQ+eF6CUCATWraEIxFuXAROgT+Grkf3EM5JWTH45jAQO3bs2LHjP8dvXIto9VnYX/kAAAAASUVORK5CYII=" alt="クラウディア"><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAh1BMVEX6+vooKCghvdv///8eHh6jo6MlJSX++/sbGxsiIiIZGRn29vbz8/MUFBQRERHi4uK7u7u1tbUwMDB8fHzBwcE4ODhaWlra2trq6uqWlpbIyMiOjo7U1NRBQUFRUVHk9PesrKxey+Jvb2951OaGhoZnZ2cAAAC86PGT2OhCxd/R7/Si3Omv4+7foBSMAAACp0lEQVR42u1Y2ZaiMBRMDAbC5gLuLUK3S9vO/3/f4PTgrWg8IPEx9Xg5VnFzU5UgYw4ODg4ODg4ODkYIwLO6ePyZv6vhd+BflkPCCPihPMwf6P3v6lxVlw4KYswJ05gezCTV01Lv4TJocD61SyDRhIhWCdXVXBPwB4DWJsSUFOR0fatH+4AUgg3+pEKBS2sHT4hEPqW6nMH7nwYaojaBnEsjEZvDdFJaI/9LFzi1LZIoU3hVWOwIpsPHtwe7sy5QtU5hiURrUIAx8+xW/XlZgG2MREzgTp19iN4dsNgjonBF9UliGvPLM6hfFYnAbLiDa7M1Aj+6QJc8Ukg0JoENmu1g9sGfLoG00MxGY44ymE5gdPK5Cz+Ls8BEVAcVtCYpCslq1a5bZOfcSMQiBQ+GgrL6q8kJv+OhMASiLVgBXM69XGBgX9H92EGzeWC2fQj1zOZggyF4eyqvcfzbhegvcFBGs+lBxS06mCARbiQMqnRooZBIYzgLDCo1t7hcLPB8GYPZPDRb1F8h/sRMJSKhnnjk5RbwepHAfilQIbPYR3qmjsAi6JGVhYLm2o35VqAKi0XCxFOUF1pQ8bC0GDNeI+QSzIYKSf810olwnGg2aZEXMRJN4WQLufla8HILeAarghYpQ7Olef8WPvF6AblTohWK2CLxgAizOdoq08HWY402tNofyDOi1gIL/tq1NAKNJ9rfHhytBOiekuofbLm8OdDui7AhUsXdDm6GkIwtvzmT/4fj4u5B2nyhCDsBFv5rwTvc8zTXi4WtwG/iHR/MtP4N7bktf32weca9LsprXS3tP/yvRKZAi2fWJiAiE8/1eiG3bxBgI2m+nUQBP36849+ROAgnxsXjXvGOBpjwnpy78+PkLQJs+SSP4xFzcHBwcHBwcHDojL91nCCmZ7yLZgAAAABJRU5ErkJggg==" alt="Wantedly">その他の媒体</h2>
+<h2><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAclBMVEVHcEzQMBwGBQZpOzXVKRIJCAnPMh9gKyXKOikXDAzZLBehNCcDAwMDAwPWKBDRLBjUKxUpDwpwlo4AAAAU5+EJCQknExINDA3aJQwCAwPLJg/ZHwKZIRBMFQx0HRDwqJ20JBDfSjjYEQDlcGH2zcjohXmLCaX2AAAAGHRSTlMAfTcG1n5aDDod+xpQZeqcu/4CAgGjuseB+ZB1AAADPklEQVR42u1Y6XKbMBAWkkEIxGHAGXEau8n7v2J3JYzxkaaDxI92+IKJAc9+e68EITt27NixY8eOfxBeuDGByreVHyrlbSk+VYCs2Ep+rAwOwTbyg8NEoKJ4A+099QDXsQ4P6gkecyieZ1ppj8P3qijiQAf74Ew+y1FesFA5ziK446zmUP/oIf0rLAiVOmLw3irLkPbgIJ1YCN5IX+9XmiFzkz+priw2q8vNGSPjoLuBI3R4y1M99QhZU1N5+IzbiS/DOQCFSNAgMIMlxT27Mrt64ChjUrJgBQnSwyKd0ITIqjHF6b2gPnzf/xgA8N8/3RNM2WaoyZSKSSF41jTNKGIh/Hk8KGWTqroDGR9URWUiokgB7aIyP0ALPbsUeiyyMghJubjO7xqsHJDPVVy+MTG3akJ/dAHTbTVdGwUzgt/1iUcNVjeM2xD7tpSCaBrSKwny2/D6rkpuYy5aSRDN8/GdD9hiSq9s1MsJ/BLHIFe2BKYKVNebZUQY8/uMCHR4x36wJzjW9XIxEUWLi/FYd9Yuqmttwfi8bGm0deahlQV1jbL7Y/ck39w41o0lQVMP+qxp2stldlI9PejWExTRLGGojyjnev4FJDeCoy2B7mQ3AlS3BYL2eona1hGB7gTom6Y/oqu/zp+fZw0d31oTjBa9iKEJqOLY62RBC65gwfW6IGhsBkIwETRTQU0xaHXeGgJkPqzf8oCPBnT10JkiO39dossFcwnyFB90YEBusXDJUBB4eUALIgjBhBarGAl6y6HPIQrjYD6Ti9Tson66Tyw2hQW2fAxj3zzHoNPBUfbbWjNUTGN4KLTup4H9t4s705i1j5atYvhpXv+1l7g3N0+g0Md8I3ezx2HByx5TZ6279yIlf2VIM4fvXSpSBdmj+Nz9Zh/qlcdhEIZxtdnblqLAhfX+Vu7bCNzivbhyB5pIDnsoSilJKKcJZZy6lF8mVFI/8ZNEEpnQBOBLpxYIIUrYBArGieAl53DNnQnnrOSMlHiAVA5LVC44YxUnzE0swDO+hI8v6QnOJ7iQpUx8SqibOEiIsBQ+eF6CUCATWraEIxFuXAROgT+Grkf3EM5JWTH45jAQO3bs2LHjP8dvXIto9VnYX/kAAAAASUVORK5CYII=" alt="クラウディア"><img class="plico" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAh1BMVEX6+vooKCghvdv///8eHh6jo6MlJSX++/sbGxsiIiIZGRn29vbz8/MUFBQRERHi4uK7u7u1tbUwMDB8fHzBwcE4ODhaWlra2trq6uqWlpbIyMiOjo7U1NRBQUFRUVHk9PesrKxey+Jvb2951OaGhoZnZ2cAAAC86PGT2OhCxd/R7/Si3Omv4+7foBSMAAACp0lEQVR42u1Y2ZaiMBRMDAbC5gLuLUK3S9vO/3/f4PTgrWg8IPEx9Xg5VnFzU5UgYw4ODg4ODg4ODkYIwLO6ePyZv6vhd+BflkPCCPihPMwf6P3v6lxVlw4KYswJ05gezCTV01Lv4TJocD61SyDRhIhWCdXVXBPwB4DWJsSUFOR0fatH+4AUgg3+pEKBS2sHT4hEPqW6nMH7nwYaojaBnEsjEZvDdFJaI/9LFzi1LZIoU3hVWOwIpsPHtwe7sy5QtU5hiURrUIAx8+xW/XlZgG2MREzgTp19iN4dsNgjonBF9UliGvPLM6hfFYnAbLiDa7M1Aj+6QJc8Ukg0JoENmu1g9sGfLoG00MxGY44ymE5gdPK5Cz+Ls8BEVAcVtCYpCslq1a5bZOfcSMQiBQ+GgrL6q8kJv+OhMASiLVgBXM69XGBgX9H92EGzeWC2fQj1zOZggyF4eyqvcfzbhegvcFBGs+lBxS06mCARbiQMqnRooZBIYzgLDCo1t7hcLPB8GYPZPDRb1F8h/sRMJSKhnnjk5RbwepHAfilQIbPYR3qmjsAi6JGVhYLm2o35VqAKi0XCxFOUF1pQ8bC0GDNeI+QSzIYKSf810olwnGg2aZEXMRJN4WQLufla8HILeAarghYpQ7Olef8WPvF6AblTohWK2CLxgAizOdoq08HWY402tNofyDOi1gIL/tq1NAKNJ9rfHhytBOiekuofbLm8OdDui7AhUsXdDm6GkIwtvzmT/4fj4u5B2nyhCDsBFv5rwTvc8zTXi4WtwG/iHR/MtP4N7bktf32weca9LsprXS3tP/yvRKZAi2fWJiAiE8/1eiG3bxBgI2m+nUQBP36849+ROAgnxsXjXvGOBpjwnpy78+PkLQJs+SSP4xFzcHBwcHBwcHDojL91nCCmZ7yLZgAAAABJRU5ErkJggg==" alt="Wantedly">その他の媒体</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>気になる媒体を1つ選んで開くこと。（目安：10分）</div>
 <p>この媒体を使うジャンル：<a class="golink" href="#/sns">→ SNS運用</a></p>
 <p>上の5つで足りなくなった時に使う媒体です。基本の考え方（プロフィール・応募の3点セット・テスト対策）は全部共通です。</p>
 <p>公式サイト：<a class="golink" href="https://www.crowdia.jp" target="_blank" rel="noopener">クラウディア ↗</a><a class="golink" href="https://www.wantedly.com" target="_blank" rel="noopener">Wantedly ↗</a></p>
@@ -2055,7 +2094,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="phone"><div class="bar">クラウディア 案件検索（イメージ）</div><div class="ptitle">🔍 検索：ライティング 在宅</div><div class="prow">Webメディアの記事作成 <span class="pprice">1記事 3,000円〜</span></div><div class="prow">体験談・レビュー記事の作成 <span class="pprice">1記事 1,500円〜</span></div><div class="prow">小さな媒体は募集の数が少ないぶん、競争もゆるめです。大手と並行して見る使い方をしてください</div><div class="pbtn">案件を探す</div></div>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>Wantedlyの「カジュアルに話す」形で来る、保険・ネットワークビジネスなどの勧誘（仕事の話から外れたら離れてください）／Crowdiaでは仮払いの仕組みを確認してから始めること。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/apply">次へ：応募パターン集 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>選んだ媒体に登録する。</p><ul><li>□ 媒体を1つ選んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/apply">次へ：応募パターン集（読む目安：約4分）→</a>
 
 </div>
 
@@ -2064,7 +2103,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-jobsites" style="--acc:#5b4a8a">
 <section>
 <p><a class="back" href="#/crowd">← 媒体編のもくじへ</a></p>
-<h2>🔎 求人サイトで探す（Indeed・求人ボックスなど）</h2>
+<h2>🔎 求人サイトで探す（Indeed・求人ボックスなど）</h2><div class="whereami">あなたは今：<b>媒体編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>求人サイトで条件を絞って検索すること。（目安：20分）</div>
 <p>求人サイトにも「業務委託・副業OK」の募集があります。<br>ただし性格はクラウドソーシングと違って、<b>単発ではなく「継続の業務委託」が中心</b>です。<br>最初の1件はクラウドソーシングで取り、継続先を増やす段階で使うのが合っています。求職者は全て無料で使えます。</p>
 
 <h3>使える求人サイト（無料）</h3>
@@ -2212,7 +2251,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 </section>
 <div class="warn"><b>🛡️ この媒体での見極めポイント</b><br>求人票と面談で聞く内容が違う募集（単価・稼働時間・契約形態）／契約書なしで「まず始めて」と急がせる会社／登録料や教材費を求める会社。食い違いは始める前に文章で確認し、直らないなら進めないでください。全体の見極め方は <a href="#/prep">準備編「勧誘・詐欺の見極め方」</a> にあります。</div>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/apply">次へ：応募パターン集 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>気になる募集を1件保存する。</p><ul><li>□ 条件を絞って検索した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/apply">次へ：応募パターン集（読む目安：約4分）→</a>
 </div>
 
 <!-- ============ 応募パターン集 ============ -->
@@ -2220,7 +2259,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-portfolio" style="--acc:#946b2d">
 <a class="back" href="#/home">← トップにもどる</a>
 <section>
-<h2>👤 プロフィール・自己PR・ポートフォリオの作り方</h2>
+<h2>👤 プロフィール・自己PR・ポートフォリオの作り方</h2><div class="whereami">あなたは今：<b>総合STEP1 土台作り</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>プロフィール文を、テンプレートに沿って1回書き切ること。完璧でなくて大丈夫です。（目安：30分）</div>
 <p>発注者は、応募文の前にプロフィールを見ます。<br><b>プロフィールが埋まっていない人は、応募しても「存在しない人」と同じ扱い</b>です。<br>逆に言えば、ここを完成させるだけで、実績ゼロでも選ばれる土台ができます。このページの通りに作ってください。</p>
 
 <h3>完成イメージ（こうなっていればOK）</h3>
@@ -2359,7 +2398,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <p>全部にチェックがついたら、応募に進んでください。順番は<a class="golink" href="#/prep">→ 準備編</a><a class="golink" href="#/apply">→ 応募パターン集</a>です。</p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/acctdesign">次へ：SNSアカウント設計 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>プロフィールを公開状態にして、リンクをメモする。</p><ul><li>□ プロフィール文を書いた</li><li>□ 公開状態にした</li><li>□ リンクをメモした</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/acctdesign">次へ：SNSアカウント設計（読む目安：約5分）→</a>
 
 </div>
 
@@ -2368,7 +2407,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-acctdesign" style="--acc:#c2497a">
 <a class="back" href="#/home">← トップにもどる</a>
 <section>
-<h2>🎯 SNSアカウント設計：ジャンル別の作り方</h2>
+<h2>🎯 SNSアカウント設計：ジャンル別の作り方</h2><div class="whereami">あなたは今：<b>総合STEP1 土台作り</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>名前とプロフィール文の1行目を決めること。（目安：20分）</div>
 <div class="point"><b>このページが必要な人・後回しでいい人</b><br>このページは、<b>SNSから集客する場合</b>（自分の投稿で見つけてもらい、出品ページへ誘導する場合）のステップです。<br>クラウドソーシングや求人サイトから応募する人は、ここを先に終わらせなくても応募できます。その場合は、プロフィール・自己PRとサンプルを先に作り、SNSアカウント設計は後回しで大丈夫です。</div>
 <p>SNSで集客する場合は、誘導の前に、まず「受け皿」である自分のアカウントを設計します。<br>相手はあなたの投稿を見て、次にプロフィールを見ます。<b>プロフィールを見た30秒で「何ができる人か」が伝わらなければ、そこで終わり</b>です。<br>このページの通りに作れば、誰でも同じ形になります。</p>
 
@@ -2493,7 +2532,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <p>ここまでできたら、戻って続きを進めてください。<a class="golink" href="#/post">→ 投稿作成ページ（STEP3・STEP4）</a><a class="golink" href="#/portfolio">→ プロフィール・自己PRの作り方</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/legal">次へ：お金とルールの基礎知識 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>固定ポストにサンプルを置く。</p><ul><li>□ 名前を決めた</li><li>□ 1行目を書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/legal">次へ：お金とルールの基礎知識（読む目安：約6分）→</a>
 
 </div>
 
@@ -2501,7 +2540,7 @@ Threadsの投稿文作成です。週5本のペースで対応できます。
 <div class="view" id="view-apply" style="--acc:#2f6690">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📩 応募パターン集（型を写して、事実は自分に合わせる）</h2>
+<h2>📩 応募パターン集（型を写して、事実は自分に合わせる）</h2><div class="whereami">あなたは今：<b>総合STEP4 受注・仕上げ</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>応募文を1件分、自分の言葉に直すこと。（目安：20分）</div>
 <p>応募で覚えるのは<b>3つだけ</b>です。</p>
 <div class="point"><b>応募文の入り（最初の一文が大事）</b><br>応募が多い募集では、「はじめまして」より先に、<b>どの募集への応募か</b>を書いてください。同じクライアントが複数の募集を出していることもあるためです。<br>型：「○○の募集を拝見し、応募しました。現在△△を中心に活動している●●です」→ そのあと、関係するポートフォリオ（サンプル）や、その募集に対してできる提案につなげます。</div>
 <div class="point"><b>応募文の3点セット</b><br>① できること（スキル名）<br>② 対応できる量（週○本・週○時間）<br>③ 実績、なければ「サンプルあります」<br>この3つが入っていれば、文章の上手さは関係ありません。<br>※テンプレートの経歴・実績・対応本数は、必ず自分の事実に合わせて直してください。</div>
@@ -2587,7 +2626,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="ng"><b>よくある失敗</b><br>・「興味あります！」だけ送る → 何ができる人か分からず埋もれる<br>・募集内容を読まずに応募する → 条件が合わず、やり取りで終わる<br>・1件応募して返事を待ち続ける → 応募は「数」が正解。同時に進めて大丈夫です</div>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/cases">次へ：事例集 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>直した応募文を1件送る。</p><ul><li>□ 応募文を自分の言葉に直した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/cases">次へ：事例集（読む目安：約3分）→</a>
 
 </div>
 
@@ -2596,7 +2635,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="view" id="view-career" style="--acc:#8a6d3b">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>💡 実は、本業のスキルがそのまま活かせます</h2>
+<h2>💡 実は、本業のスキルがそのまま活かせます</h2><div class="whereami">あなたは今：<b>総合STEP2 ジャンル選び</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>本業でやってきたことを3つ書き出すこと。（目安：15分）</div>
 <p>活かせる仕事が決まったら、ジャンル編へ：<a class="golink" href="#/post">→ 投稿作成</a><a class="golink" href="#/writing">→ ライティング</a><a class="golink" href="#/image">→ 画像作成</a><a class="golink" href="#/video">→ 動画編集</a><a class="golink" href="#/script">→ 台本作成</a><a class="golink" href="#/admin">→ 事務</a><a class="golink" href="#/sns">→ SNS運用</a><a class="golink" href="#/webdesign">→ Webデザイン</a><a class="golink" href="#/secretary">→ オンライン秘書</a></p>
 <p>「私には特別なスキルがない」は、だいたい勘違いです。オンラインの仕事では、<b>本業で当たり前にやってきたことが、そのまま「経験」として買われます</b>。発注者が一番欲しいのは「その現場を知っている人の言葉」だからです。</p>
 <div class="point">活かし方は1つだけです。応募文や出品文に<b>「○○の現場経験があります」</b>と書くこと。それだけで、未経験者と区別されます。下に、職種ごとのパターンを並べました。自分の職種がなくても「考え方」は同じです。</div>
@@ -2712,7 +2751,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="point"><b>大事な考え方</b><br>オンラインの仕事は「新しいスキルの競争」だけではありません。<b>「現場を知っているかどうか」の競争</b>でもあります。あなたの本業の経験は、昨日今日の勉強では絶対に追いつけない財産です。まず自分の職種のパターンを、応募文に入れてください。</div>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>活かせるジャンルを1つ選ぶ。</p><ul><li>□ 本業の経験を3つ書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn go-genre" href="#/">次へ：ジャンル選択にもどる（トップのジャンル編）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -2720,7 +2759,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="view" id="view-prep" style="--acc:#5a6b7f">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🧰 準備編：登録の手順と共通の土台</h2>
+<h2>🧰 準備編：登録の手順と共通の土台</h2><div class="whereami">あなたは今：<b>総合STEP1 土台作り</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>使う媒体に1つ登録すること。（目安：30分）</div>
 <h3>登録の共通手順（どの媒体も、だいたいこの順番）</h3>
 <p>関連ページ：<a class="golink" href="#/crowd">→ クラウドソーシングで取る</a><a class="golink" href="#/crowd-cw">→ クラウドワークス編</a><a class="golink" href="#/crowd-lancers">→ ランサーズ編</a><a class="golink" href="#/crowd-coconala">→ ココナラ編</a><a class="golink" href="#/crowd-mamaworks">→ ママワークス編</a><a class="golink" href="#/crowd-shufti">→ シュフティ編</a><a class="golink" href="#/crowd-others">→ その他の媒体</a></p>
 <ol class="steps">
@@ -2799,7 +2838,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="warn"><b>合言葉</b><br>「お金を払って始める仕事」と「決断を急がされる話」は、全部いったん止める。止めて相談しても、失うものはありません。</div>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/portfolio">次へ：プロフィール・自己PR・ポートフォリオ →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>プロフィール・自己PRのページへ進む。</p><ul><li>□ 媒体に登録した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/portfolio">次へ：プロフィール・自己PR・ポートフォリオ（読む目安：約5分）→</a>
 
 </div>
 
@@ -2808,7 +2847,7 @@ Threads・Xの投稿文の作成です。美容・ライフスタイル系のテ
 <div class="view" id="view-cases" style="--acc:#7c4dbd">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>📖 事例集：人物別の進み方</h2>
+<h2>📖 事例集：人物別の進み方</h2><div class="whereami">あなたは今：<b>総合STEP4 受注・仕上げ（参考資料）</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>自分に近い事例を1人分読むこと。（目安：10分）</div>
 <p>自分の状況に一番近いものを、そのまま真似してください。</p>
 <div class="case"><b class="title">事例A：主婦・投稿作成（ココナラで初受注まで）</b><p>関連ページ：<a class="golink" href="#/post">→ 投稿作成のページ</a><a class="golink" href="#/crowd-coconala">→ ココナラ編</a></p>
 
@@ -2888,7 +2927,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 </div>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/delivery">次へ：納品とリピート →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>自分のジャンル編に戻って続きを進める。</p><ul><li>□ 事例を1人分読んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/delivery">次へ：納品とリピート（読む目安：約2分）→</a>
 
 </div>
 
@@ -2896,7 +2935,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="view" id="view-delivery" style="--acc:#2e7d6b">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🤝 納品とリピートの作り方</h2>
+<h2>🤝 納品とリピートの作り方</h2><div class="whereami">あなたは今：<b>総合STEP4 受注・仕上げ</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>納品文の型を1回読んで、自分の言葉に直すこと。（目安：15分）</div>
 <p>案件は「取る」より「続けてもらう」方が大事です。1件の相手が2件目をくれるかどうかで、収入の安定が決まります。</p>
 <h3>納品前チェックリスト</h3>
 <ul>
@@ -2946,7 +2985,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <p>関連ページ：<a class="golink" href="#/next">→ 卒業したら：上級編への入口</a><a class="golink" href="#/ng">→ やってはいけないこと</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/next">次へ：卒業・上級編への入口 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>納品時に継続の提案を添える。</p><ul><li>□ 納品文を直した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/next">次へ：卒業・上級編への入口（読む目安：約6分）→</a>
 
 </div>
 
@@ -2955,7 +2994,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="view" id="view-ng" style="--acc:#b3402a">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>⚠️ やってはいけないこと</h2>
+<h2>⚠️ やってはいけないこと</h2><div class="whereami">あなたは今：<b>総合STEP0 先に読む</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>やってはいけないことを最後まで読むこと。（目安：10分）</div>
 <ul>
 <li><b>「必ず稼げます」「絶対に伸びます」などの保証表現</b>：相手にも自分にも嘘になります。書かないでください</li>
 <li><b>極端な値下げで取りにいく</b>：各ジャンルの「現実」の表の範囲から大きく外れる安売りは続きません</li>
@@ -3005,7 +3044,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <p>関連ページ：<a class="golink" href="#/delivery">→ 納品とリピート</a><a class="golink" href="#/prep">→ 準備編</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/prep">次へ：準備編（登録の手順と共通の土台）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>総合STEP1の準備編へ進む。</p><ul><li>□ 最後まで読んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/prep">次へ：準備編（登録の手順と共通の土台）→（読む目安：約4分）→</a>
 
 </div>
 
@@ -3013,7 +3052,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="view" id="view-legal" style="--acc:#5b4a8a">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>⚖️ お金とルールの基礎知識（確定申告・会社のルール・著作権）</h2>
+<h2>⚖️ お金とルールの基礎知識（確定申告・会社のルール・著作権）</h2><div class="whereami">あなたは今：<b>総合STEP1 土台作り</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>会社の副業ルールを確認すること。（目安：15分）</div>
 <p>仕事を受けてお金をもらう以上、知らないと損をする最低限のルールです。難しい話は専門家に任せていいので、ここでは「引っかかる場所」だけ先に知っておいてください。</p>
 <h3>① 確定申告（お金をもらったら）</h3>
 <ul>
@@ -3104,7 +3143,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <p>関連ページ：<a class="golink" href="#/ng">→ やってはいけないこと</a><a class="golink" href="#/delivery">→ 納品とリピート</a><a class="golink" href="#/prep">→ 準備編</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/career">次へ：ジャンルを選ぶ（本業スキルが活かせる仕事）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>準備編へ戻って続きを進める。</p><ul><li>□ 副業ルールを確認した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/career">次へ：ジャンルを選ぶ（本業スキルが活かせる仕事）→（読む目安：約6分）→</a>
 
 </div>
 
@@ -3113,7 +3152,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="view" id="view-next" style="--acc:#c05a05">
 <a class="back" href="#/">← トップにもどる</a>
 <section>
-<h2>🎓 卒業したら：上級編への入口</h2>
+<h2>🎓 卒業したら：上級編への入口</h2><div class="whereami">あなたは今：<b>卒業・上級編への入口</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>ルートA・B・Cのどれに進むか1つ選ぶこと。（目安：15分）</div>
 <p>基礎編を回して「外部で最初の1件」が取れた人のための、次の段階の入口です。<br>ここから先は、<b>待つだけではなく、自分から動いて月額の仕事を作る</b>段階です。<br>このページは入口です。詳しい進め方は、ルートごとの専用ページに分けてあります。</p>
 
 <h3>基礎編と上級編の違い</h3>
@@ -3192,6 +3231,14 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="alg"><b>段3</b> 良い動画は数か月〜数年、働き続ける（資産になる）</div>
 <p>YouTubeは「出す日」より「残る設計」。サムネとタイトルが入口の全部だと思って作ります。</p>
 <p><b>順番の結論：</b>まずは癖のないThreadsから始めて、文章力と「SNSで人を集める感覚」を覚える。<br>見つけてもらう係はThreadsとTikTok、決めてもらう係はInstagram、専門性と資産化はXとYouTube。この地図が頭に入っているだけで、運用代行の提案の説得力が変わります。</p>
+<h3 id="next-metrics">数字は段階ごとに見る：広さ・深さ・行動</h3>
+<p>投稿の種類によって、見るべき数字が違います。同じ物差しで全部を評価すると、判断を間違えます。</p>
+<table><tr><th>段階</th><th>見る数字</th><th>見ているもの</th></tr>
+<tr><td>①共感</td><td>表示回数・いいね・フォロー・プロフィールアクセス</td><td>広さ（どれだけの人に届いたか）</td></tr>
+<tr><td>②③教育</td><td>いいね・返信の質・保存・プロフィールアクセス・DM</td><td>深さ（どれだけ刺さったか）</td></tr>
+<tr><td>④募集・案内</td><td>返信・DM・プロフィールアクセス・申込み・予約</td><td>行動（どれだけ動いたか）</td></tr></table>
+<p>たとえば、1万回表示されて反応がほぼない投稿より、1,000回表示で濃い返信が付き、DMが始まった投稿の方が、集客の目的では価値があります。教育投稿の表示回数が共感投稿より少ないのは普通のことです。数字が小さいからと教育投稿をやめると、募集・案内に繋がる流れが切れてしまいます。</p>
+<p>クライアントへの月次報告でも、この分け方で数字を見せてください。「表示は減りましたが、保存とDMは増えています」と説明できると、数字の意味が伝わり、継続の判断材料になります。</p>
 <h3>最初にやること：実績まとめを1枚作る</h3>
 <p>上級編の武器は、この1枚です。どのルートに進む場合も、提案の前に必ず作ってください。作り方はSNS運用ページのSTEP1と同じです。</p>
 <div class="phone"><div class="bar">実績まとめ（イメージ）</div>
@@ -3224,7 +3271,7 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="point"><b>最後に</b><br>上級編は、基礎編を卒業した証拠です。でも、行き詰まったらいつでも基礎編に戻って大丈夫です。実績の数が増えるほど、上級編の武器は強くなります。</div>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/next-sns">次へ：ルートA SNS運用代行 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>選んだルートのページを読む。</p><ul><li>□ ルートを1つ選んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/next-sns">次へ：ルートA SNS運用代行（読む目安：約14分）→</a>
 
 </div>
 
@@ -3232,9 +3279,9 @@ Xで「動画編集 募集」を検索 → 飲食店のショート動画編集�
 <div class="view" id="view-next-sns" style="--acc:#c77400">
 <a class="back" href="#/next">← 上級編への入口にもどる</a>
 <section>
-<h2>📈 ルートA：SNS運用代行（月額で受ける）</h2>
+<h2>📈 ルートA：SNS運用代行（月額で受ける）</h2><div class="whereami">あなたは今：<b>上級編 ルートA SNS運用代行</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>提案先の候補を3件書き出すこと。（目安：20分）</div>
 <p>上級編の本命です。<br>単発の投稿作成を「月単位のパック」に変えるだけで、仕事の形が安定します。<br>入口は月1〜3万円のライトプランから。まずはここが主戦場です。その先の金額帯は、このページの最後に「参考（応用編）」として置いておきます。</p>
-<a class="nextbtn" style="margin:16px 0 8px" href="#/next-sns-types">🎯 実践編：業種タイプ別の戦い方（媒体×業種）はこちら →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>候補の投稿を見て、具体案を1つ考える。</p><ul><li>□ 候補を3件書いた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn" style="margin:16px 0 8px" href="#/next-sns-types">🎯 実践編：業種タイプ別の戦い方（媒体×業種）はこちら →</a>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="next-sns-s1">STEP1 実績まとめを作る</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s2">STEP2 プラン表を作る</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s3">STEP3 継続クライアントに案内する</a><span class="farrow">→</span><a class="fstep jump" data-t="next-sns-s4">STEP4 月次報告で回す</a></div>
 
@@ -3364,6 +3411,28 @@ document.querySelectorAll('.ptab').forEach(function(b){
 
 
 <div class="point"><b>アプローチの共通の型（全媒体）</b><br>順番は全媒体で同じです。<b>実績を作る → 接点を持つ → 具体案を1つ見せる → 小さく試す提案</b>。いきなりプラン表や金額を送るのは一番外します。相手の投稿や動画を「ちゃんと見た証拠」が入っていることが、テンプレ営業との差になります。フォロワー数や集客の保証は、どの媒体でも言わないでください。</div>
+<h3 id="next-sns-funnel">投稿設計の型：共感→教育→教育→募集の4ステップ</h3>
+<p>運用代行でよくある悩みが、毎日投稿しているのに来店や問い合わせに繋がらないことです。原因の多くは、投稿の役割が決まっていないことです。全部の投稿で売り込もうとすると見ている人は離れ、日常の投稿ばかりだと人は集まっても行動に繋がりません。</p>
+<p>解決策は、投稿を4つの段階に分けて設計することです。CSの実践から生まれた型を紹介します。</p>
+<div class="tpl" id="tpl-funnel-flow">① 共感（広く浅く）：お客さんの日常の「分かる！」を取る。まだ売り込まない
+↓
+② 教育①（狭く深く）：お店・会社の考え方やこだわりを、日常の場面で少し伝える
+↓
+③ 教育②（さらに深く）：来店・相談に一段近づけた内容（選び方、失敗談、よくある質問）
+↓
+④ 募集・案内：価値観の合う人に、来店・予約・相談の案内を届ける</div>
+<button class="copy-btn" data-t="tpl-funnel-flow">コピー</button>
+<p>入口は広く、出口は狭い漏斗（ろうと）の形です。④の案内は全員に届けるものではなく、合う人に届けば大丈夫です。合わない人が離れるのは設計通りです。</p>
+<p><b>設計はゴールから逆算します。</b>①ゴールを決める（来店・予約・相談・見積もり依頼のどれか1つ）②来てほしいお客さんを具体化する ③伝えるべき価値観・こだわりを決める ④その価値観に合う日常の場面や共感ネタを探す。投稿するときは共感から案内へ進みます。</p>
+<p><b>投稿例：美容サロンの1セット</b></p>
+<div class="tpl" id="tpl-funnel-salon">①共感：鏡を見るたびに気になる、白髪とパサつき。忙しくて美容室に行く時間もない。同じ悩みの方、いませんか？
+②教育①：当店では、カウンセリングに一番時間をかけます。髪の悩みは、生活習慣とセットで見ないと本当の原因が分からないからです。
+③教育②：「トリートメントをしてもすぐ戻る」その原因、実はシャンプーの洗いすぎかもしれません。ご自宅のケアを見直すだけで、持ちが変わります。
+④案内：今月、髪質改善の初回相談を受け付けています。無理な勧誘はしません。まずは状態を見せてください。ご予約はプロフィールのリンクからどうぞ。</div>
+<button class="copy-btn" data-t="tpl-funnel-salon">コピー</button>
+<p>飲食店なら、①夕飯の悩み→②地元の野菜にこだわる理由→③失敗しない注文の仕方→④週末の予約案内。業種が変わっても型は同じです。</p>
+<p>毎回きっちり4投稿セットにする必要はありません。目安は、2日に1回程度①共感を入口に入れ、それ以外は②→③→④を回すことです。提案の場でも「御社の投稿を、共感・教育・案内の4段階で設計します」と説明できると、単なる投稿代行ではなく設計できる人として見てもらえます。</p>
+<p class="small">※フォロワー数や来店数、売上を約束するものではありません。型は設計の道具で、結果は業種・商圏・投稿の質で変わります。提案の場でも、数字の約束はしないでください。</p>
 <h3>おすすめの抱き合わせ（セット提案の事例）</h3>
 <p>運用代行で金額を上げる一番現実的な方法が、<b>媒体の抱き合わせ</b>です。相手にとっての価値は「安くなる」ことより「窓口が1つで済む・ネタを媒体ごとに展開してもらえる」ことです。</p>
 <div class="point"><b>セット価格の作り方（目安の計算）</b><br>1媒体目＝通常の金額／2媒体目＝その媒体の金額×0.7／3媒体目＝×0.6<br>ネタと素材の使い回しが効く分だけ割り引く、という考え方です。全部を通常価格で足すより通りやすく、丸ごと値引きするより自分の単価が守れます。</div>
@@ -3443,7 +3512,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <p>関連ページ：<a class="golink" href="#/sns">→ SNS運用のページ</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a><a class="golink" href="#/next">→ 上級編への入口</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/next-sns-types">次へ：ルートA実践編 業種タイプ別の戦い方 →</a>
+<a class="nextbtn " href="#/next-sns-types">次へ：ルートA実践編 業種タイプ別の戦い方（読む目安：約24分）→</a>
 
 </div>
 
@@ -3451,7 +3520,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <div class="view" id="view-next-sns-types" style="--acc:#c77400">
 <a class="back" href="#/next-sns">← ルートA：SNS運用代行にもどる</a>
 <section>
-<h2>🎯 ルートA実践編：業種タイプ別の戦い方</h2>
+<h2>🎯 ルートA実践編：業種タイプ別の戦い方</h2><div class="whereami">あなたは今：<b>上級編 ルートA実践編</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>自分の業種タイプを1つ選んで読むこと。（目安：20分）</div>
 <p>ルートAのプランと金額が分かったら、次は「どの業種を、どの媒体で、どう攻めるか」です。<br>実はここが一番差がつくところで、<b>同じ運用代行でも、業種が違えば戦い方はまるで別物</b>になります。<br>このページは、媒体のボタンを押すと、その媒体で勝負できる業種ごとの「アカウント設計・発信の柱・導線・アプローチ文例」まで全部出る実践編です。</p>
 <p class="small">※金額とプランの階段は、このページではなくルートAのページが正です。ここでは金額は出しません。「業種ごとの戦い方」だけに絞ったページです。</p>
 
@@ -3848,7 +3917,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <p>関連ページ：<a class="golink" href="#/next-sns">→ ルートA：SNS運用代行（プランと金額）</a><a class="golink" href="#/next-direct">→ ルートB：直接の提案</a><a class="golink" href="#/acctdesign">→ SNSアカウント設計</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/next-direct">次へ：ルートB 直接の提案 →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>選んだ業種の戦い方を提案に使う。</p><ul><li>□ 業種タイプを選んだ</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/next-direct">次へ：ルートB 直接の提案（読む目安：約17分）→</a>
 
 </div>
 
@@ -3856,7 +3925,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <div class="view" id="view-next-direct" style="--acc:#2f6690">
 <a class="back" href="#/next">← 上級編への入口にもどる</a>
 <section>
-<h2>✉️ ルートB：直接の提案（自分から声をかける）</h2>
+<h2>✉️ ルートB：直接の提案（自分から声をかける）</h2><div class="whereami">あなたは今：<b>上級編 ルートB 直接の提案</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>既存客・知り合いを書き出すこと。（目安：20分）</div>
 <p>基礎編では「募集していない相手への営業DM」はやりませんでした。上級編でこれを解禁するのは、<b>実績と数字という「見せられるもの」ができた人だけ</b>です。順番が逆になると、ただの売り込みになります。</p>
 <p>このページは「リストを作る → チャネルに合わせて声をかける → 型で提案する → 返信後に小さく始める → 断られても種まきに変える → 数字で回し続ける」までを、文例つきで全部つないだ実践編です。<br>迷ったら、STEPの順番に戻ってください。</p>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
@@ -4110,6 +4179,22 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <p>断られた・タイミングが合わなかった相手は、そこで終わりではありません。ルートA実践編で紹介した<b>「種まき」</b>（今すぐではない相手に、接点を切らさず育てる動き）に回します。<br>月に1回の短い連絡、相手の投稿への具体的なコメント。<br>この地味な接点がある相手から、3か月後に「やっぱりお願いしたい」が来るのは、この世界では普通のことです。<br>「すぐ取る動き」と「育てる動き」の両方を持つ人が、仕事が切れません。</p>
 <p><a class="jump" data-t="sns-types-seed">→ 種まきの考え方（ルートA実践編：業種タイプ別の戦い方）</a></p>
 
+<h3 id="next-direct-funnel">提案の前に育てる：自分の発信を4ステップで回す</h3>
+<p>DMやメールで提案しても返事がない理由の一つは、相手があなたのことを何も知らないからです。知らない人の提案は、内容以前に警戒されます。</p>
+<p>提案の反応を上げる土台は、自分の発信です。提案先がプロフィールを見に来たときに「この人はうちの業界を分かっている」と伝わる状態を作っておく。その発信の設計に使えるのが、共感→教育→教育→募集の4ステップです。</p>
+<div class="tpl" id="tpl-funnel-direct">① 共感：提案先の業界の「あるある」「悩み」を書く
+② 教育①：自分の考え方・仕事の進め方を、日常の場面で伝える
+③ 教育②：よくある失敗と回避法など、専門性が伝わる内容
+④ 募集：相談受付や、空き枠の案内</div>
+<button class="copy-btn" data-t="tpl-funnel-direct">コピー</button>
+<p><b>投稿例：SNS運用代行を目指す人の1セット</b></p>
+<div class="tpl" id="tpl-funnel-direct-ex">①共感：お店のSNS、投稿が止まってしまう一番の理由は「何を書けばいいか分からない」だと思う。営業で忙しいのに、毎日ネタを考えるのは大変ですよね。
+②教育①：私が投稿を作るときは、まず「誰に来てほしいか」から逆算します。ネタから考えると、ただの日記で終わるからです。
+③教育②：フォロワーが増えても来店に繋がらないアカウントは、売り込み投稿の割合が高すぎることが多いです。共感と価値観の投稿を挟むと、反応の質が変わります。
+④募集：SNS運用のご相談を受け付けています。まずは今のアカウントを見せてください。改善点をお伝えします。DMからどうぞ。</div>
+<button class="copy-btn" data-t="tpl-funnel-direct-ex">コピー</button>
+<p>断られた相手への再接触（種まき）のときも、この発信が効きます。再接触の連絡を受けた相手がプロフィールを見て、②③の投稿が積み上がっていれば「前より頼れそうだ」と感じてもらえます。運用リズムは、2日に1回程度①共感を入れ、それ以外は②→③→④を回す目安で十分です。</p>
+<p class="small">※発信すれば提案が通る、という約束ではありません。あくまで反応の土台作りです。提案文そのものの質と、提案先の選び方が本丸です。</p>
 <h3 id="next-direct-s6"><span class="step-num">STEP6</span>数字の管理と、続ける回し方</h3>
 <h3>数字の現実（盛らない目安）</h3>
 <ul>
@@ -4163,7 +4248,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <p>関連ページ：<a class="golink" href="#/next">→ 上級編への入口</a><a class="golink" href="#/next-product">→ ルートC：自分の商品を持つ</a></p>
 </section>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/next-product">次へ：ルートC 自分の商品を持つ →</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>候補の投稿にコメントで接点を作る。</p><ul><li>□ 候補を書き出した</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/next-product">次へ：ルートC 自分の商品を持つ（読む目安：約6分）→</a>
 
 </div>
 
@@ -4171,7 +4256,7 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <div class="view" id="view-next-product" style="--acc:#3d9970">
 <a class="back" href="#/next">← 上級編への入口にもどる</a>
 <section>
-<h2>🏆 ルートC：自分の商品を持つ（出品を育てる）</h2>
+<h2>🏆 ルートC：自分の商品を持つ（出品を育てる）</h2><div class="whereami">あなたは今：<b>上級編 ルートC 自分の商品を持つ</b>です<br>総合STEP0 先に読む → 総合STEP1 土台作り → 総合STEP2 ジャンル選び → 総合STEP3 ジャンル編 → 総合STEP4 受注・仕上げ → 卒業・上級編</div><div class="today1"><b>今日やることは、これ1つです</b><br>看板商品を1つ決めること。（目安：20分）</div>
 <p>ココナラの出品を「置いたまま」にせず、看板商品に育てるルートです。派手さはありませんが、提案が苦手な人はここが向いています。</p>
 <p><b>全体の流れ（この順番に進めるだけ）</b></p>
 <div class="flow"><a class="fstep jump" data-t="next-product-s1">STEP1 レビューを集める</a><span class="farrow">→</span><a class="fstep jump" data-t="next-product-s2">STEP2 出品ページを直す</a><span class="farrow">→</span><a class="fstep jump" data-t="next-product-s3">STEP3 価格を上げる</a><span class="farrow">→</span><a class="fstep jump" data-t="next-product-s4">STEP4 リピーターの形を作る</a><span class="farrow">→</span><a class="fstep jump" data-t="next-product-s5">STEP5 看板商品にする</a></div>
@@ -4219,6 +4304,12 @@ document.querySelectorAll('.ptab').forEach(function(b){
 <li>実績の投稿は、納品した仕事の「型」を見せる形で出す（相手の名前や中身の詳細は出さない）。「こういう投稿文を作っています」のサンプル投稿が、そのまま営業資料になります</li>
 <li>毎回の投稿に販売リンクは貼らない。導線はプロフィールと固定投稿に集約する方が、媒体の印象も買う側の動きも良くなります</li>
 </ul>
+<p>出品ページやnoteへ人を集める投稿も、いきなり売り込むより、順番を設計した方が反応の質が上がります。共感（読者の悩み）→教育（自分の考え方・ノウハウの一部）→教育（よくある失敗と回避法）→案内（出品・記事の紹介）の順です。教育の投稿で「この人の内容は信頼できる」と感じた人が、案内投稿で動きます。</p>
+<div class="tpl" id="tpl-funnel-product">先ほどの「よくある失敗3つ」、noteに詳しくまとめました。
+無料部分だけでも読めるようにしています。
+プロフィールのリンクからどうぞ。</div>
+<button class="copy-btn" data-t="tpl-funnel-product">コピー</button>
+<p>案内投稿は、前の投稿を読んでいない人が単体で見ても分かる文章にしてください。流れで読む人と、案内だけ見る人の両方に届く形が理想です。</p>
 <h3>noteで売る（文章の商品を持つ、もう1つの形）</h3>
 <p>ルートCの看板商品は、ココナラの出品だけではありません。文章が書ける人は、<b>note</b>で自分の記事そのものを商品にできます。</p>
 <p><b>noteに向く商品の例：</b>自分のジャンルの手順書（例：○○の始め方・つまずき集）／<br>テンプレート集（投稿文・台本・提案文の型）／<br>実績の出し方や数字の記録のまとめ／<br>失敗談と立て直し方。<br>単発の仕事を「何度も売れる文章」に変える場所です。</p>
@@ -4347,7 +4438,7 @@ navigator.clipboard.writeText(text).then(done).catch(fallback);
 <a href="#/next-product">ルートC：自分の商品を持つ</a>
 <button class="tocclose" id="tocClose">閉じる</button>
 <div class="point"><b>🗣️ 迷ったら壁打ち相談</b><br>ジャンル選び・金額・提案文・相手への返信で迷ったら、担当講師か川合に相談してください。「これで合ってる？」の確認だけでもOKです。</div>
-<a class="nextbtn " href="#/">次へ：トップにもどる（最初から見直す）→</a>
+<div class="nextaction"><h3>この章が終わったら、やることは1つです</h3><p>出品ページを育てる。</p><ul><li>□ 看板商品を決めた</li></ul><p>全部にチェックが付いたら、下の「次へ」から進んでください。付いていない項目があっても、先に進んで大丈夫です。後から戻れます。</p></div><a class="nextbtn " href="#/">次へ：トップにもどる（最初から見直す）→（読む目安：約4分）→</a>
 
 </div>
 <script>
@@ -4470,6 +4561,41 @@ document.querySelectorAll('.view').forEach(function (view) {
   flow.classList.add('tabs');
 });
 if (window.__updPbar) setTimeout(window.__updPbar, 80);
+</script>
+
+<script>
+(function(){
+var ND=[[["何から始めればいいか分からない", "prep", "準備編：登録の手順と共通の土台", "最初にやる登録と土台作りが、順番どおりに書いてあります。"], ["ジャンル選びで迷っている", "career", "本業スキルが活かせる仕事（ジャンル選び）", "今の仕事のスキルから、選ぶジャンルの目安が分かります。"], ["プロフィール・サンプルが作れない", "portfolio", "プロフィール・自己PR・ポートフォリオの作り方", "選ばれる土台の作り方。応募の前にここを整えます。"], ["SNSアカウントの作り方が分からない", "acctdesign", "SNSアカウント設計：ジャンル別の作り方", "ジャンル別の完成形を見ながら、受け皿を作れます。"]], [["応募文が書けない", "apply", "応募パターン集", "型を写して、自分の事実に合わせるだけの文例集です。"], ["応募しても返事が来ない", "apply", "応募パターン集", "応募文の入りと、選ばれる書き方の型を確認できます。"], ["どこで案件を探せばいいか分からない", "crowd", "クラウドソーシング／求人サイトで案件を取る", "媒体ごとの探し方と、テストで終わらせない方法です。"], ["求人サイトで探したい", "jobsites", "求人サイトで探す（Indeed・求人ボックスなど）", "業務委託・副業OK・完全在宅での絞り込み手順です。"]], [["納品で詰まった・進め方が不安", "delivery", "納品とリピートの作り方", "納品チェックリストと、相手との進め方がまとまっています。"], ["単価が安い・上げたい", "delivery", "納品とリピートの作り方", "単価の上げ方と、継続につなげる進め方が書いてあります。"], ["リピート・継続につなげたい", "delivery", "納品とリピートの作り方", "1回で終わらせず、次も頼まれる作り方のページです。"], ["やってはいけないことを確認したい", "ng", "やってはいけないこと", "先に読んでおくと安全な、禁止事項のまとめです。"], ["お金・確定申告・会社のルールが心配", "legal", "お金とルールの基礎知識", "確定申告・副業ルール・著作権を、お金をもらう前に確認できます。"]], [["事例を見て進め方をまねしたい", "cases", "事例集：人物別の進み方", "人物別の進み方と1日の動きが見られます。"], ["月額の継続案件に広げたい", "next-sns", "ルートA：SNS運用代行（月額で受ける）", "卒業後の上級編。月額で受ける形への進み方です。"], ["自分から提案して案件を取りたい", "next-direct", "ルートB：直接の提案", "自分から声をかける提案の進め方と文例です。"], ["自分の商品を持ちたい", "next-product", "ルートC：自分の商品を持つ", "出品を育てて、自分の商品にする進み方です。"]]];
+var s1=document.getElementById('nd-step1'),s2=document.getElementById('nd-step2'),
+c2=document.getElementById('nd-choices2'),res=document.getElementById('nd-result');
+if(!s1)return;
+s1.addEventListener('click',function(e){
+ var b=e.target.closest('[data-nd-group]');if(!b)return;
+ s1.querySelectorAll('.nd-btn').forEach(function(x){x.classList.remove('nd-on')});
+ b.classList.add('nd-on');
+ var items=ND[+b.getAttribute('data-nd-group')];
+ c2.innerHTML='';
+ items.forEach(function(it){
+  var btn=document.createElement('button');btn.type='button';btn.className='nd-btn';btn.textContent=it[0];
+  btn.addEventListener('click',function(){
+   c2.querySelectorAll('.nd-btn').forEach(function(x){x.classList.remove('nd-on')});
+   btn.classList.add('nd-on');
+   document.getElementById('nd-ans').textContent='あなたが読むページはこちら：「'+it[2]+'」';
+   document.getElementById('nd-why').textContent=it[3];
+   document.getElementById('nd-go').setAttribute('href','#/'+it[1]);
+   res.hidden=false;
+   res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  c2.appendChild(btn);
+ });
+ s2.hidden=false;res.hidden=true;
+});
+document.getElementById('nd-reset').addEventListener('click',function(){
+ s1.querySelectorAll('.nd-btn').forEach(function(x){x.classList.remove('nd-on')});
+ s2.hidden=true;res.hidden=true;
+ document.getElementById('nayami-diag').scrollIntoView({behavior:'smooth',block:'start'});
+});
+})();
 </script>
 </body>
 </html>
